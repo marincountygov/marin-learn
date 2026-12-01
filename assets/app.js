@@ -67,7 +67,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     } else {
       // Render Catalog Home
       renderCatalogHome();
+      return; // the catalog releases the page once its cards are in
     }
+    showLoaded();
+  }
+
+  // #start holds a screen (data-loading) until it has its content, so the Help section under it does not jump.
+  function showLoaded() {
+    startSection.removeAttribute('data-loading');
   }
 
   function renderCatalogHome() {
@@ -87,6 +94,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     if (catalogItems.length === 0) {
       catalogStatus.textContent = 'The catalog is empty or did not load.';
+      showLoaded();
       return;
     }
 
@@ -102,6 +110,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       wireBreadcrumb(catalogGrid, newRoute => navigateToRoute(newRoute));
       // The column says how many courses are showing, or that none are, with a Reset filters button.
       column.setResults(filtered.length);
+      showLoaded();
     }
 
     column.addEventListener('marin-filter-change', renderGrid);

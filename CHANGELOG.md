@@ -6,6 +6,8 @@ Existing applications do not automatically inherit these changes. Template chang
 
 ## Unreleased
 
+- The page no longer jumps while the catalog loads (App Shell 2.12.0 and `data-loading` on `#start`).
+
 - Remove the authoring editor. The `editor/` app, its dialogs, rich-text editing, reordering and browser PowerPoint screen, `docs/editor/`, `js/storage.js` (the editor's IndexedDB workspace), `vendor/marin-sortable/`, and every test that opened the editor are gone, along with the unused authoring functions in `js/core/model.js` (827 lines down to 309), the DOM renderer in `js/core/markdown.js`, `setSlideContentSequence`, and the `editorStateVersion` field. The viewer, the publish scripts, the validator and the command-line PowerPoint exporter (`scripts/generate_pptx.mjs`) are unchanged, and so are the package and Markdown format specs, which still describe what any authoring tool must do. `check.sh` runs the standard button audit without an editor exemption. Git keeps everything removed.
 
 - A list now ends where CommonMark says it does. Everything after a list (a table, a code block, a heading, a quotation, a paragraph) used to be taken into the list's last item, so pasting a list followed by a table, or opening a document with a list in the middle, lost the structure after the list. After a blank line, a line that is not indented under the item ends the list, and a heading, quotation, code fence or table at the list's own margin ends it with no blank line. Indented paragraphs, nested lists, code and tables still belong to their item. Every string in the four courses and four quizzes parses exactly as before.
