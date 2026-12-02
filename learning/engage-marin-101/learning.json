@@ -308,7 +308,7 @@
         {
           "@type": "CreativeWork",
           "name": "Engage Marin Playbook",
-          "url": "https://marincountygov.github.io/marin-docs/guides/engage-marin/"
+          "url": "https://marincountygov.github.io/marin-docs/engage-marin/"
         },
         {
           "@type": "CreativeWork",
@@ -612,7 +612,7 @@
       "marin:items": [
         {
           "title": "Engage Marin Playbook",
-          "url": "https://marincountygov.github.io/marin-docs/guides/engage-marin/"
+          "url": "https://marincountygov.github.io/marin-docs/engage-marin/"
         },
         {
           "title": "Engage Marin",
