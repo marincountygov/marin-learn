@@ -1,6 +1,6 @@
 // Marin Learn - LearningSet Landing Page Renderer
 import { loadLearningSetGraph } from '../core/graph.js';
-import { breadcrumbHtml, wireBreadcrumb } from './breadcrumb.js';
+import { wireRouteLinks } from './route-links.js';
 import { themeBadgesHtml } from './course-card.js';
 
 const ICONS = {
@@ -23,12 +23,11 @@ export async function renderLandingPage(container, setSlug, catalogItems, onNavi
   if (!catalogEntry) {
     container.innerHTML = `
       <div class="catalog-error-box">
-        ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: 'Course not found' }])}
         <h3>Course not found</h3>
         <p>The course "<strong>${escapeHtml(setSlug)}</strong>" does not exist or is not published.</p>
       </div>
     `;
-    wireBreadcrumb(container, onNavigate);
+    wireRouteLinks(container, onNavigate);
     return;
   }
 
@@ -53,7 +52,6 @@ export async function renderLandingPage(container, setSlug, catalogItems, onNavi
 
     container.innerHTML = `
       <div class="landing-page" role="region" aria-label="Course overview">
-        ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: lset.name }])}
 
         <header class="landing-header">
           <h2>${escapeHtml(lset.name)}</h2>
@@ -72,7 +70,7 @@ export async function renderLandingPage(container, setSlug, catalogItems, onNavi
       </div>
     `;
 
-    wireBreadcrumb(container, onNavigate);
+    wireRouteLinks(container, onNavigate);
 
     // Use real links so open-in-new-tab, copy-link, and keyboard activation
     // work without JavaScript-specific keyboard event handlers. Ordinary
@@ -91,12 +89,11 @@ export async function renderLandingPage(container, setSlug, catalogItems, onNavi
   } catch (err) {
     container.innerHTML = `
       <div class="catalog-error-box">
-        ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: 'Error' }])}
         <h3>This course did not load</h3>
         <p>${escapeHtml(err.message || 'Failed to parse learning graph.')}</p>
       </div>
     `;
-    wireBreadcrumb(container, onNavigate);
+    wireRouteLinks(container, onNavigate);
   }
 }
 

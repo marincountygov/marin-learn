@@ -5,7 +5,7 @@ import { buildPresentationModel } from '../core/presentation.js';
 import { escapeHtml } from '../core/utils.js';
 import { renderSlideCanvasInnerHtml, renderSpeakerNotesHtml } from '../renderers/slides-html.js';
 import { courseIconSvg } from './course-card.js';
-import { breadcrumbHtml, wireBreadcrumb } from './breadcrumb.js';
+import { courseLinkHtml, wireRouteLinks } from './route-links.js';
 import { resourceCard, RESOURCE_KINDS } from './landing.js';
 
 export async function renderSlideViewer(container, setSlug, resourceSlug, catalogItems, onNavigate) {
@@ -70,7 +70,7 @@ export async function renderSlideViewer(container, setSlug, resourceSlug, catalo
 
     // Build the persistent shell once so fullscreen state survives slide changes.
     container.innerHTML = `
-      ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: catalogEntry.name, route: { set: setSlug } }, { label: 'Slides' }])}
+      ${courseLinkHtml(catalogEntry.name, setSlug)}
       <div class="slides-viewer-container" role="region" aria-label="Slides">
         <header class="slides-top-bar">
           <div class="slides-title-info">
@@ -150,7 +150,7 @@ export async function renderSlideViewer(container, setSlug, resourceSlug, catalo
       }
     }
 
-    wireBreadcrumb(container, onNavigate);
+    wireRouteLinks(container, onNavigate);
     container.querySelectorAll('.resource-action').forEach((link) => {
       link.addEventListener('click', (event) => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -269,9 +269,8 @@ function createMarkdownOptions(graphData, setSlug) {
 function renderError(container, message, setSlug, onNavigate) {
   container.innerHTML = `
     <div class="catalog-error-box">
-      ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: 'Error' }])}
       <h3>Slides error</h3>
       <p>${escapeHtml(message)}</p>
     </div>`;
-  wireBreadcrumb(container, onNavigate);
+  wireRouteLinks(container, onNavigate);
 }

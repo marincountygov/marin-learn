@@ -1,7 +1,7 @@
 // Marin Learn - Continuous Documentation Reader (Phase 5)
 import { loadLearningSetGraph, hasType } from '../core/graph.js';
 import { parseMarkdownToHtml } from '../core/markdown.js';
-import { breadcrumbHtml, wireBreadcrumb } from './breadcrumb.js';
+import { courseLinkHtml, wireRouteLinks } from './route-links.js';
 import { copyText } from './clipboard.js';
 import { resourceCard, RESOURCE_KINDS } from './landing.js';
 import { renderNotePage } from './note.js';
@@ -148,7 +148,7 @@ export async function renderContinuousReader(container, setSlug, resourceSlug, c
 
     // Render reader layout
     container.innerHTML = `
-      ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: catalogEntry.name, route: { set: setSlug } }, { label: 'Notes' }])}
+      ${courseLinkHtml(catalogEntry.name, setSlug)}
       <div class="reader-layout" role="region" aria-label="Notes">
         <aside class="reader-sidebar" aria-label="On this page">
           <nav class="reader-toc" data-on-this-page-line="140">
@@ -178,7 +178,7 @@ export async function renderContinuousReader(container, setSlug, resourceSlug, c
       </div>
     `;
 
-    wireBreadcrumb(container, onNavigate);
+    wireRouteLinks(container, onNavigate);
     // The shell marks the section being read in the "On this page" list.
   window.marinOnThisPage?.(container.querySelector('.reader-toc'));
 
@@ -239,12 +239,11 @@ function collectSources(objects) {
 function renderError(container, message, setSlug, onNavigate) {
   container.innerHTML = `
     <div class="catalog-error-box">
-      ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: 'Error' }])}
       <h3>Notes error</h3>
       <p>${escapeHtml(message)}</p>
     </div>
   `;
-  wireBreadcrumb(container, onNavigate);
+  wireRouteLinks(container, onNavigate);
 }
 
 function escapeHtml(str) {

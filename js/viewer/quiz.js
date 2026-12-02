@@ -2,7 +2,7 @@
 import { actionIcon } from './action-icons.js';
 import { loadLearningSetGraph, hasType } from '../core/graph.js';
 import { parseMarkdownToHtml } from '../core/markdown.js';
-import { breadcrumbHtml, wireBreadcrumb } from './breadcrumb.js';
+import { courseLinkHtml, wireRouteLinks } from './route-links.js';
 
 export async function renderQuizViewer(container, setSlug, resourceSlug, catalogItems, onNavigate) {
   container.innerHTML = '<div class="catalog-status" aria-live="polite">Loading Marin Learn…</div>';
@@ -159,7 +159,7 @@ export async function renderQuizViewer(container, setSlug, resourceSlug, catalog
       const hasAnswer = selectedSet.size > 0;
 
       container.innerHTML = `
-        ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: catalogEntry.name, route: { set: setSlug } }, { label: 'Quiz' }])}
+        ${courseLinkHtml(catalogEntry.name, setSlug)}
         <div class="quiz-viewer-container" role="region" aria-label="Assessment Quiz">
           <header class="quiz-top-bar">
             <div class="quiz-title-info">
@@ -210,7 +210,7 @@ export async function renderQuizViewer(container, setSlug, resourceSlug, catalog
       `;
 
       // Bind events
-      wireBreadcrumb(container, onNavigate);
+      wireRouteLinks(container, onNavigate);
 
       container.querySelectorAll(`input[name="question-${item.id}"]`).forEach(input => {
         input.addEventListener('change', (e) => {
@@ -376,7 +376,7 @@ export async function renderQuizViewer(container, setSlug, resourceSlug, catalog
             </section>` : '';
 
       container.innerHTML = `
-        ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: catalogEntry.name, route: { set: setSlug } }, { label: 'Quiz' }])}
+        ${courseLinkHtml(catalogEntry.name, setSlug)}
         <div class="quiz-viewer-container" role="region" aria-label="Quiz results">
           <main class="app-card quiz-main-card">
             <div class="quiz-results-hero ${passed ? 'passed' : 'failed'}">
@@ -416,7 +416,7 @@ export async function renderQuizViewer(container, setSlug, resourceSlug, catalog
         </div>
       `;
 
-      wireBreadcrumb(container, onNavigate);
+      wireRouteLinks(container, onNavigate);
       wireSectionLinks(container, setSlug, onNavigate);
       // Copy results offers Text, HTML and Markdown through the shell's menus.
       const courseUrl = new URL(window.location.href);
@@ -475,12 +475,11 @@ function setEquals(setA, setB) {
 function renderError(container, message, setSlug, onNavigate) {
   container.innerHTML = `
     <div class="catalog-error-box">
-      ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: 'Error' }])}
       <h3>Quiz error</h3>
       <p>${escapeHtml(message)}</p>
     </div>
   `;
-  wireBreadcrumb(container, onNavigate);
+  wireRouteLinks(container, onNavigate);
 }
 
 function escapeHtml(str) {
