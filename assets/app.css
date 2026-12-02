@@ -188,35 +188,10 @@ a.app-badge:hover {
   margin-top: 1.25rem;
 }
 
-/* Breadcrumb trail: links, then the current page as plain text. */
-.viewer-breadcrumb {
-  margin-bottom: 1.5rem;
-}
-
-.viewer-breadcrumb ul:first-of-type {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+/* The course a Notes, Slides or Quiz page belongs to, as a link back to it. */
+.viewer-course {
+  margin: 0 0 1.5rem;
   font-size: 0.95rem;
-}
-
-.viewer-breadcrumb li {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.viewer-breadcrumb li + li::before {
-  margin-right: 0.5rem;
-  color: var(--learn-muted);
-  content: '/';
-}
-
-.viewer-breadcrumb [aria-current='page'] {
-  color: var(--learn-muted);
 }
 
 
@@ -1654,9 +1629,8 @@ a.app-badge:hover {
   marin-os-banner,
   marin-app-header,
   marin-app-footer,
-  marin-app-feedback,
   .reader-sidebar,
-  .viewer-breadcrumb,
+  .viewer-course,
   .support-section,
   .reader-toolbar,
   .slides-top-bar,

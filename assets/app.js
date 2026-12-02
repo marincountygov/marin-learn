@@ -4,7 +4,7 @@ import { renderLandingPage } from '../js/viewer/landing.js';
 import { renderContinuousReader } from '../js/viewer/reader.js';
 import { renderSlideViewer } from '../js/viewer/slides.js';
 import { renderQuizViewer } from '../js/viewer/quiz.js';
-import { breadcrumbHtml, wireBreadcrumb } from '../js/viewer/breadcrumb.js';
+import { wireRouteLinks } from '../js/viewer/route-links.js';
 import { renderThemePage } from '../js/viewer/themes.js';
 import { courseCardHtml } from '../js/viewer/course-card.js';
 
@@ -52,12 +52,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         } else {
           startSection.innerHTML = `
             <div class="catalog-error-box">
-              ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: 'Page not found' }])}
               <h3>Page not found</h3>
               <p>This page does not exist.</p>
             </div>
           `;
-          wireBreadcrumb(startSection, (newRoute) => navigateToRoute(newRoute));
+          wireRouteLinks(startSection, (newRoute) => navigateToRoute(newRoute));
         }
       } else {
         renderLandingPage(startSection, route.set, catalogItems, (newRoute) => {
@@ -107,7 +106,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       column.updateCounts(catalogItems);
 
       catalogGrid.innerHTML = filtered.map(courseCardHtml).join('');
-      wireBreadcrumb(catalogGrid, newRoute => navigateToRoute(newRoute));
+      wireRouteLinks(catalogGrid, newRoute => navigateToRoute(newRoute));
       // The column says how many courses are showing, or that none are, with a Reset filters button.
       column.setResults(filtered.length);
       showLoaded();

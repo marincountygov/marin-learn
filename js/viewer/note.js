@@ -2,7 +2,7 @@
 import { NOTE_SECTIONS } from '../core/constants.js';
 import { readingMinutes, sectionText, itemText } from '../core/note.js';
 import { escapeAttr, escapeHtml } from '../core/utils.js';
-import { breadcrumbHtml, wireBreadcrumb } from './breadcrumb.js';
+import { courseLinkHtml, wireRouteLinks } from './route-links.js';
 import { copyText } from './clipboard.js';
 import { resourceCard, RESOURCE_KINDS } from './landing.js';
 import { themeBadgesHtml } from './course-card.js';
@@ -266,7 +266,7 @@ export function renderNotePage(container, setSlug, note, graphData, catalogEntry
     .flatMap(kind => graphData[kind.key].map(item => resourceCard(item, kind, setSlug)));
 
   container.innerHTML = `
-    ${breadcrumbHtml([{ label: 'Catalog', route: {} }, { label: catalogEntry.name, route: { set: setSlug } }, { label: 'Notes' }])}
+    ${courseLinkHtml(catalogEntry.name, setSlug)}
     <div class="reader-layout note-layout" role="region" aria-label="Notes">
       <aside class="reader-sidebar" aria-label="On this page">
         <nav class="reader-toc" data-on-this-page-line="140">
@@ -293,7 +293,7 @@ export function renderNotePage(container, setSlug, note, graphData, catalogEntry
       </div>
     </div>`;
 
-  wireBreadcrumb(container, onNavigate);
+  wireRouteLinks(container, onNavigate);
   wireActions(container, setSlug, note, sections);
   // The shell marks the section being read in the "On this page" list.
   window.marinOnThisPage?.(container.querySelector('.reader-toc'));

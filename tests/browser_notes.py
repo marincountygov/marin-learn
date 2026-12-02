@@ -66,8 +66,8 @@ def run() -> None:
             page.locator(".landing-resource-card h3 a", has_text="Notes").click()
             page.locator("h1", has_text="Plain language 101 notes").wait_for()
 
-            # Header, breadcrumb, reading time, and the twelve sections in order.
-            require(page.locator(".viewer-breadcrumb:visible a").all_text_contents() == ["Catalog", "Sample note course"], "Breadcrumb is wrong")
+            # Header, the course link, reading time, and the twelve sections in order.
+            require(page.locator(".viewer-course:visible a").all_text_contents() == ["Sample note course"], "Course link is wrong")
             require("min read" in page.locator(".note-meta").inner_text(), "Reading time is missing")
             require(page.locator(".note-meta .app-badge").count() == 0 and page.locator(".note-header a.app-badge").count() == 0,
                     "No Note badge, and no theme badges in the header")

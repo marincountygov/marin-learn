@@ -62,7 +62,7 @@ def run() -> None:
             badges.nth(1).click()
             page.locator("h2", has_text="Buying and vendors").wait_for()
             require(page.url.endswith("?theme=buying-and-vendors"), "Badge did not open its theme page")
-            require(page.locator(".viewer-breadcrumb:visible a").all_text_contents() == ["Catalog"], "Theme breadcrumb is wrong")
+            require(page.locator("[aria-label='Breadcrumb'], .viewer-course").count() == 0, "A theme page has no breadcrumb or course link")
             require(page.locator(".landing-page .course-card h3").all_text_contents() == ["Schema 101"],
                     "Theme page lists the wrong courses")
 
