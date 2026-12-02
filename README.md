@@ -29,7 +29,6 @@ The initial HTML declares five light-DOM web components:
 <!-- main#main contains the app-owned #start workflow and marin-app-info. -->
 <marin-app-info app-name="APP_NAME" repo="APP_REPO" security-src="security.json"></marin-app-info>
 <marin-app-footer app-name="APP_NAME"></marin-app-footer>
-<marin-app-feedback></marin-app-feedback>
 ```
 
 Use the complete structure in `index.html`, not the abbreviated example above. The shell creates the header, banner, navigation, footer, standard information sections, skip link, and live-status region. Applications own their workflow, content templates, metadata, security configuration, and application-specific assets.
