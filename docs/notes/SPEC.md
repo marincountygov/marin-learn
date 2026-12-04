@@ -1,6 +1,6 @@
 # Marin Learn Notes - SPEC.md
 
-**Status:** Approved plan. Phases 2 (schema and validation), 3 (viewer), and the Data 101 Note from phase 6 are implemented. Problem and Solution sections were added after Why it matters. Re-basing the Data 101 deck and quiz and final testing are not. The authoring editor (phase 4) was removed and is no longer planned.
+**Status:** Approved plan. Phases 2 (schema and validation), 3 (viewer), and the Data 101 Note from phase 6 are implemented. Problem and Solution sections were added after Why it matters. Re-basing the Data 101 deck and quiz and final testing are not. Notes are written as files (phase 4).
 **Pilot:** Data 101. Schema 101 and MarinOS 101 keep their current notes until Notes content is supplied for them.
 
 The Note's title is stored without the word notes (limit 60). The page heading and the copied title add it: a Note titled "Data 101" is headed "Data 101 notes".
@@ -129,7 +129,7 @@ The Data 101 and Schema 101 quizzes are authored in `source/quizzes/*.json` and 
 1. Assessment (done).
 2. Schema and validation (done): schema types, validator, publish checks, sample Note, tests.
 3. Viewer (done): the Note page on the Notes layout, checklist, copy and print, slide and PowerPoint conversion for sections (a section becomes generated Markdown), quiz source names, Notes counts in the catalog, and the course Notes card showing the Note instead of old reading material.
-4. Editor (removed): there is no authoring editor. Notes are written as files and published with the scripts.
+4. Authoring: Notes are written as files and published with the scripts.
 5. Catalog: the Notes card opens a Note when the course has one.
 6. Data 101 content: the Note, then a deck and quiz re-based on its sections. The owner approves the text and the old-block-to-new-section mapping. The old Data 101 notes text is archived outside the package.
 7. Testing and documentation.

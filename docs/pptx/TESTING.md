@@ -12,7 +12,7 @@ bash scripts/check.sh
 
 This performs JavaScript syntax checks, verifies the vendored dependency manifest and licenses, runs every Node test, and runs the Python security, package, publication, template, Node-adapter, independent-PPTX-validator, deterministic release-fixture, and release-gate tests. It does not require LibreOffice.
 
-The PowerPoint checks run from the command line (see Repository review commands below). The browser screen that once hosted them was removed with the editor, and so were its browser tests.
+The PowerPoint checks run from the command line (see Repository review commands below).
 
 ## Repository review commands
 
