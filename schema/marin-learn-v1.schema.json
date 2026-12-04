@@ -1366,7 +1366,7 @@
         ]
       },
       "x-marin-ux": {
-        "abstract": "Recommended, not required. The editor should explain that abstracts are often used as concise presentation-slide content and for browsing/search summaries."
+        "abstract": "Recommended, not required. An authoring tool should explain that abstracts are often used as concise presentation-slide content and for browsing/search summaries."
       },
       "x-marin-validation": [
         "The referenced Markdown file must exist and conform to the Marin Learn Markdown profile.",
@@ -2039,7 +2039,7 @@
       },
       "x-marin-validation": [
         "Alternative text is contextual and must be stored in the Markdown image usage, not globally on the ImageObject.",
-        "An empty Markdown alt value is valid only after the editor explicitly records the image use as decorative by the serialization rules."
+        "An empty Markdown alt value is valid only after an authoring tool explicitly records the image use as decorative by the serialization rules."
       ]
     },
     "mediaAsset": {

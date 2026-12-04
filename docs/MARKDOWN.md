@@ -11,7 +11,7 @@ Marin Learn Markdown is intentionally constrained. It provides enough structure 
 The goals of this profile are:
 
 - stable and normalized rendering across Marin Learn implementations;
-- predictable round-trip editing through the Marin Learn editor;
+- predictable round-trip editing through any Marin Learn authoring tool;
 - accessible semantic output;
 - deterministic serialization;
 - safe import of authored content;
@@ -57,7 +57,7 @@ The full Marin Learn Markdown profile applies to:
 - `marin:GradeBand.marin:message`;
 - any future property explicitly defined by the Marin Learn schema as using the Marin Learn Markdown profile.
 
-An editor MAY expose a smaller toolbar in contexts such as response options or grade messages, but it MUST preserve all valid Marin Learn Markdown syntax encountered on import unless the schema for that context is later made more restrictive.
+An authoring tool MAY expose a smaller toolbar in contexts such as response options or grade messages, but it MUST preserve all valid Marin Learn Markdown syntax encountered on import unless the schema for that context is later made more restrictive.
 
 ---
 
@@ -585,7 +585,7 @@ Invalid:
 
 GFM automatic URL linking is not part of this profile.
 
-A bare URL is ordinary text unless the editor deliberately converts it into an inline Markdown link.
+A bare URL is ordinary text unless an authoring tool deliberately converts it into an inline Markdown link.
 
 ---
 
@@ -655,7 +655,7 @@ An empty Markdown image description is the canonical declaration that this parti
 ![](marin-asset:550e8400-e29b-41d4-a716-446655440000)
 ```
 
-The Marin Learn editor MUST require the author to explicitly select **Decorative image** before serializing an empty alternative-text value.
+An authoring tool MUST require the author to explicitly select **Decorative image** before serializing an empty alternative-text value.
 
 On import, an empty image description MUST be interpreted as an intentional decorative declaration for that usage.
 
@@ -935,20 +935,20 @@ Semantic round-trip preservation is required.
 
 ---
 
-## 31. Editor behavior
+## 31. Authoring tool behavior
 
-A Marin Learn WYSIWYG editor MUST treat this profile as its serialization contract.
+A Marin Learn WYSIWYG authoring tool MUST treat this profile as its serialization contract.
 
-The editor MUST NOT expose formatting controls for syntax that the profile prohibits.
+The tool MUST NOT expose formatting controls for syntax that the profile prohibits.
 
-The editor MUST NOT store its vendor-specific document JSON as canonical Marin Learn content.
+The tool MUST NOT store its vendor-specific document JSON as canonical Marin Learn content.
 
 The recommended editing pipeline is:
 
 ```text
 Marin Learn Markdown
 → parser
-→ normalized Marin Learn/editor AST
+→ normalized Marin Learn AST
 → WYSIWYG editing
 → normalized AST
 → Marin Learn serializer
@@ -979,7 +979,7 @@ arbitrary HTML class
 → discarded
 ```
 
-The editor SHOULD surface a validation message rather than silently discard unsupported semantic content that cannot be represented in the Marin Learn Markdown profile.
+The tool SHOULD surface a validation message rather than silently discard unsupported semantic content that cannot be represented in the Marin Learn Markdown profile.
 
 ---
 
@@ -1214,11 +1214,11 @@ A **Marin Learn Markdown renderer** conforms to v1 when it:
 4. does not execute authored content;
 5. does not depend on arbitrary HTML embedded in Markdown.
 
-A **Marin Learn editor** conforms to v1 when it:
+A **Marin Learn authoring tool** conforms to v1 when it:
 
 1. can import and preserve valid Marin Learn Markdown;
 2. prevents or clearly reports creation of invalid syntax;
-3. treats the editor's internal format as non-canonical;
+3. treats the tool's internal format as non-canonical;
 4. exports canonical Marin Learn Markdown;
 5. handles meaningful and decorative image alternative text according to this specification.
 
