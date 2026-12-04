@@ -6,6 +6,8 @@ Existing applications do not automatically inherit these changes. Template chang
 
 ## Unreleased
 
+- The Markdown spec and two schema descriptions say "an authoring tool" instead of "the Marin Learn editor," which was removed. Section 31 is now "Authoring tool behavior."
+
 - The page no longer jumps while the catalog loads (App Shell 2.12.0 and `data-loading` on `#start`).
 
 - Remove the authoring editor. The `editor/` app, its dialogs, rich-text editing, reordering and browser PowerPoint screen, `docs/editor/`, `js/storage.js` (the editor's IndexedDB workspace), `vendor/marin-sortable/`, and every test that opened the editor are gone, along with the unused authoring functions in `js/core/model.js` (827 lines down to 309), the DOM renderer in `js/core/markdown.js`, `setSlideContentSequence`, and the `editorStateVersion` field. The viewer, the publish scripts, the validator and the command-line PowerPoint exporter (`scripts/generate_pptx.mjs`) are unchanged, and so are the package and Markdown format specs, which still describe what any authoring tool must do. `check.sh` runs the standard button audit without an editor exemption. Git keeps everything removed.
