@@ -1,6 +1,6 @@
 Accessibility and security are enforced throughout the workflow rather than treated as optional cleanup.
 
-- The editor restricts unsupported formatting.
+- The validator rejects unsupported formatting.
 - Images require meaningful alternative text or an explicit decorative decision.
 - Heading structure and references are validated.
 - Imported ZIP files, Markdown, links, and SVG assets are treated as untrusted input.

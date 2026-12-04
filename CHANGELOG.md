@@ -6,7 +6,7 @@ Existing applications do not automatically inherit these changes. Template chang
 
 ## Unreleased
 
-- The Markdown spec and two schema descriptions say "an authoring tool" instead of "the Marin Learn editor," which was removed. Section 31 is now "Authoring tool behavior."
+- The specs, schema notes and PowerPoint docs no longer mention an editor or authoring tool. Learn has none: content is written as files and published with the scripts. Editor-only rules (toolbars, repair offers, duplication, paste handling) are gone, and the rest now name the Producer, Consumer or validator. Markdown section 31 is now "Unsupported content." Removed the `legacy-deck` test fixture, which nothing used.
 
 - The page no longer jumps while the catalog loads (App Shell 2.12.0 and `data-loading` on `#start`).
 

@@ -145,7 +145,7 @@ The real-browser regression test `tests/browser_presentation_semantics.py` addit
 
 ## PPTX integration
 
-PPTX-1 adds the renderer-neutral PowerPoint core under `js/pptx/`, including preflight, fixed-size layout planning, PptxGenJS generation, OOXML remediation, structural validation, and a lazy same-origin browser runtime. PPTX-2, a Review and Download screen in the editor, was removed with the editor. PPTX-3 adds a hash-verified Node adapter and review workflow that import canonical package ZIPs and call that same exporter API.
+PPTX-1 adds the renderer-neutral PowerPoint core under `js/pptx/`, including preflight, fixed-size layout planning, PptxGenJS generation, OOXML remediation, structural validation, and a lazy same-origin browser runtime. PPTX-3 adds a hash-verified Node adapter and review workflow that import canonical package ZIPs and call that same exporter API.
 
 None of these phases alter the shared model, v1 schema, or canonical package contract. Still deferred:
 

@@ -144,7 +144,7 @@ Source and authoring failures are reported by `scripts/generate_pptx.mjs` with p
 
 ## Browser integration
 
-There is no PowerPoint screen in the browser. The editor that hosted it was removed, so the exporter runs from `scripts/generate_pptx.mjs`. `js/pptx/runtime-browser.js`, the lazy same-origin loader for the vendored browser bundle, stays in place for a future download control. A browser control would run preflight without PptxGenJS, load the runtime only on request, run the public exporter pipeline, and download a validated Blob.
+There is no PowerPoint screen in the browser. The exporter runs from `scripts/generate_pptx.mjs`. `js/pptx/runtime-browser.js`, the lazy same-origin loader for the vendored browser bundle, stays in place for a future download control. A browser control would run preflight without PptxGenJS, load the runtime only on request, run the public exporter pipeline, and download a validated Blob.
 
 ## Repository review integration
 

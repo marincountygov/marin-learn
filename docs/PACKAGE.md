@@ -13,13 +13,13 @@ A Marin Learn package is a portable ZIP archive containing:
 The package is designed to be:
 
 - self-contained for Marin Learn instructional content;
-- portable between conforming Marin Learn editors and renderers;
+- portable between conforming Marin Learn producers and consumers;
 - independent of server-side storage;
 - safe to inspect and validate before content is rendered;
 - stable when human-readable filenames change;
 - compatible with the Marin Learn v1 JSON Schema and Markdown profile.
 
-This specification does not define the learner-facing HTML, quiz UI, slide UI, PDF output, or editor working-state format.
+This specification does not define the learner-facing HTML, quiz UI, slide UI, PDF output, or any tool's working-state format.
 
 ---
 
@@ -62,8 +62,6 @@ The single `marin:LearningSet` object in `learning.json` MUST contain:
 A v1 consumer MUST reject a package whose declared `schemaVersion` is not supported.
 
 A consumer MUST NOT silently interpret a newer schema version as v1.
-
-An editor MAY offer a future migration workflow, but migration is outside this specification.
 
 ---
 
@@ -150,14 +148,14 @@ Rendered derivatives such as HTML pages, PDFs, PowerPoint files, quiz result fil
 
 ## 8. Repair mode versus conforming packages
 
-An editor MAY provide a non-normative repair mode for common user-created ZIP problems, such as:
+A Consumer MAY tolerate common user-created ZIP problems, such as:
 
 - a single wrapping directory around the package;
 - `.DS_Store` files;
 - `__MACOSX/` metadata;
 - harmless empty directories.
 
-For example, an editor MAY recognize:
+For example, a Consumer MAY recognize:
 
 ```text
 marinos-foundations/
@@ -166,7 +164,7 @@ marinos-foundations/
 └── assets/
 ```
 
-inside a ZIP and offer to import it after removing the wrapper.
+inside a ZIP and read it after removing the wrapper.
 
 Such an archive is not a conforming Marin Learn package until normalized.
 
@@ -212,7 +210,7 @@ For Marin Learn v1, `learning.json` MUST use the context required by the JSON Sc
 ]
 ```
 
-A Marin Learn editor or renderer MUST NOT require network access to resolve these contexts in order to open a package.
+A Marin Learn Consumer MUST NOT require network access to resolve these contexts in order to open a package.
 
 The application is expected to understand the Marin Learn v1 vocabulary locally.
 
@@ -471,9 +469,7 @@ Unused assets SHOULD produce a validation warning, not an error.
 
 An asset file under `assets/` that is not represented by a graph ImageObject or MediaObject is a package validation error.
 
-The editor SHOULD offer to remove such a file during repair or cleanup.
-
-The editor MUST NOT silently promote an unknown asset file into the graph without creating explicit metadata for it.
+A Producer MUST NOT add an unknown asset file to the graph without explicit metadata for it.
 
 ---
 
@@ -607,7 +603,7 @@ A known mismatch between declared `encodingFormat`, filename extension, and actu
 
 ## 28. Core v1 image support
 
-Conforming Marin Learn v1 editors and renderers SHOULD support these image media types:
+Conforming Marin Learn v1 producers and consumers SHOULD support these image media types:
 
 ```text
 image/png
@@ -638,7 +634,7 @@ The following asset forms are prohibited as active package content:
 - executable binaries;
 - script-bearing embedded documents intended to execute in an application frame.
 
-A generic MediaObject MAY represent a safe downloadable document if the editor supports that workflow, but loading such a file MUST NOT grant it application-origin execution privileges.
+A generic MediaObject MAY represent a safe downloadable document, but loading such a file MUST NOT grant it application-origin execution privileges.
 
 ---
 
@@ -664,7 +660,7 @@ A sanitizer MUST reject or remove at minimum:
 
 A producer MUST NOT export an SVG that fails the application's SVG safety validation.
 
-Preserving a malicious SVG byte-for-byte and merely avoiding preview is not sufficient for a package that the editor declares valid for export.
+Preserving a malicious SVG byte-for-byte and merely avoiding preview is not sufficient for a package that a Producer declares valid for export.
 
 ---
 
@@ -941,7 +937,7 @@ Import followed by export may normalize whitespace, list markers, fenced-code de
 
 ## 46. Asset byte preservation
 
-Except where security normalization is explicitly required, a conforming editor SHOULD preserve asset bytes unchanged across import and export.
+Except where security normalization is explicitly required, a conforming Producer SHOULD preserve asset bytes unchanged.
 
 Examples where modification MAY be necessary include:
 
@@ -1019,7 +1015,7 @@ select or drop ZIP
 → perform SVG and active-content safety validation
 → perform semantic/package validation
 → report errors and warnings
-→ commit the complete normalized package to editor state
+→ commit the complete normalized package
 ```
 
 The current learning set MUST remain unchanged until the import reaches the commit step.
@@ -1028,15 +1024,9 @@ The current learning set MUST remain unchanged until the import reaches the comm
 
 ## 50. Import error behavior
 
-If any required import stage produces an error, the package MUST NOT become the active editable learning set as though it were valid.
+If any required import stage produces an error, the package MUST NOT be used as though it were valid.
 
-The editor MAY offer:
-
-- a read-only inspection mode;
-- a repair workflow;
-- detailed diagnostics.
-
-It MUST clearly distinguish repaired or partially inspected content from a successfully imported conforming package.
+The Consumer SHOULD report detailed diagnostics.
 
 ---
 
@@ -1163,7 +1153,7 @@ Immediately before export, the producer MUST validate:
 A canonical exporter SHOULD use this sequence:
 
 ```text
-normalized editor model
+source package files
 → normalize IDs and references
 → validate graph
 → serialize canonical learning.json
@@ -1179,13 +1169,13 @@ normalized editor model
 → provide ZIP to the user
 ```
 
-The exported ZIP MUST be independently re-importable without relying on editor-local state.
+The exported ZIP MUST be independently re-importable without relying on any tool's local state.
 
 ---
 
 ## 57. Export filename
 
-The editor SHOULD derive the suggested package filename from the LearningSet `identifier`.
+A Producer SHOULD derive the package filename from the LearningSet `identifier`.
 
 Example:
 
@@ -1203,24 +1193,9 @@ The user MAY choose another package filename without changing package semantics.
 
 ---
 
-## 58. Editor-only state
+## 58. Tool working state
 
-Editor working state MUST NOT be serialized into the canonical package unless it is part of the Marin Learn schema.
-
-Examples of editor-only state include:
-
-- currently selected navigation item;
-- expanded/collapsed panels;
-- cursor position;
-- editor undo stack;
-- browser-local recovery timestamps;
-- IndexedDB record identifiers;
-- temporary upload state;
-- unsaved dialogs;
-- drag-and-drop state;
-- preview zoom level.
-
-Such state may be stored locally by the editor but is not portable Marin Learn content.
+A tool's own working state, such as browser storage records or recovery timestamps, MUST NOT be serialized into the canonical package unless it is part of the Marin Learn schema.
 
 ---
 
@@ -1307,7 +1282,7 @@ This identity rule is required for durable reuse and cross-object references.
 
 When a referenced semantic object is deleted, the exporter MUST NOT leave broken references.
 
-The editor must resolve deletion through one of these approaches before export:
+A Producer must resolve deletion through one of these approaches before export:
 
 - prevent deletion while references remain;
 - remove the references explicitly;
@@ -1321,7 +1296,7 @@ Silent creation of broken references is prohibited.
 
 An asset file and its graph object are one package-level resource pair.
 
-Deleting an asset through the editor SHOULD remove both after references have been resolved.
+Deleting an asset SHOULD remove both after references have been resolved.
 
 An exporter MUST NOT leave:
 
@@ -1334,9 +1309,7 @@ An exporter MUST NOT leave:
 
 Copying or renaming the ZIP file does not create a new semantic LearningSet.
 
-If a user explicitly duplicates a learning set in the editor to create a distinct learning resource, the editor SHOULD generate a new LearningSet `@id` and SHOULD provide a deliberate policy for whether nested object identities are reused or duplicated.
-
-That duplication workflow is an editor function and is not defined by Package v1.
+A distinct learning resource made from a copy of a learning set MUST get a new LearningSet `@id`.
 
 ---
 
@@ -1404,7 +1377,7 @@ A future schema version may define a migration from v1.
 
 V1 itself does not define historical predecessor formats.
 
-Import from non-Marin formats such as arbitrary Markdown, DITA, QTI, H5P, or office documents is an editor conversion workflow, not Marin Learn package conformance.
+Import from non-Marin formats such as arbitrary Markdown, DITA, QTI, H5P, or office documents is outside this specification.
 
 ---
 
@@ -1515,14 +1488,12 @@ Local source paths used during authoring must be removed before export.
 
 Package v1 is intentionally compatible with browser-only tools.
 
-A browser editor must be able to:
+A browser Consumer must be able to:
 
 - read the ZIP;
 - validate `learning.json`;
 - parse Markdown;
 - load assets;
-- edit the normalized model;
-- export a new ZIP;
 
 without a backend service.
 
@@ -1844,6 +1815,6 @@ A conforming Marin Learn v1 package has these core invariants:
 15. Import is transactional and treats package contents as untrusted.
 16. Export occurs only after required validation passes.
 17. ZIP metadata and filenames are not semantic identity.
-18. Learner state and editor-local state are not part of the package.
+18. Learner state and tool-local state are not part of the package.
 19. Derived renderings are not canonical source content.
-20. The package can be re-imported without relying on the original editor or filesystem.
+20. The package can be re-imported without relying on the original tool or filesystem.
