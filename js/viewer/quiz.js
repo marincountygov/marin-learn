@@ -194,7 +194,7 @@ export async function renderQuizViewer(container, setSlug, resourceSlug, catalog
               ` : ''}
 
               <div class="quiz-step-buttons">
-                <div class="action-group action-group--spaced" role="group" aria-label="Change question">
+                <div class="action-group" role="group" aria-label="Change question">
                   <button type="button" id="prev-q" class="action-button" aria-label="Previous question" title="Previous question" ${currentIndex === 0 ? 'disabled' : ''}>${actionIcon('arrow-left')}</button>
                   ${currentIndex < attemptItems.length - 1 ? `
                     <button type="button" id="next-q" class="action-button" aria-label="Next question" title="Next question" ${!hasAnswer ? 'disabled' : ''}>${actionIcon('arrow-right')}</button>
@@ -386,17 +386,7 @@ export async function renderQuizViewer(container, setSlug, resourceSlug, catalog
               <p class="quiz-grade-message">${escapeHtml(gradeMessage)}</p>
             </div>
 
-            <div class="quiz-share">
-              <div class="menu">
-                <button type="button" class="action-button menu-toggle" id="copy-results" aria-expanded="false" aria-controls="quiz-copy-panel" aria-label="Copy results, choose a format" title="Copy results"><svg aria-hidden="true" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="menu-toggle__caret" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
-                <div id="quiz-copy-panel" class="menu-panel" hidden>
-                  <button type="button" data-button-kind="menu-item" data-copy-format="text">Text</button>
-                  <button type="button" data-button-kind="menu-item" data-copy-format="html">HTML</button>
-                  <button type="button" data-button-kind="menu-item" data-copy-format="markdown">Markdown</button>
-                </div>
-              </div>
-              <p id="share-status" class="quiz-share-status" role="status" aria-live="polite"></p>
-            </div>
+            <marin-actions class="quiz-share" context="section" actions="copy" copy="text html markdown" item="your results"></marin-actions>
 
             ${reviewSectionsHtml}
 
@@ -418,7 +408,7 @@ export async function renderQuizViewer(container, setSlug, resourceSlug, catalog
 
       wireRouteLinks(container, onNavigate);
       wireSectionLinks(container, setSlug, onNavigate);
-      // Copy results offers Text, HTML and Markdown through the shell's menus.
+      // Copy results offers Text, HTML and Markdown through the shell's buttons.
       const courseUrl = new URL(window.location.href);
       courseUrl.search = new URLSearchParams({ set: setSlug }).toString();
       courseUrl.hash = '';
@@ -431,7 +421,7 @@ export async function renderQuizViewer(container, setSlug, resourceSlug, catalog
         html: `<p>${escapeHtml(headline)}</p><p>${escapeHtml(score)}</p><p>${escapeHtml(courseLine)} <a href="${escapeHtml(courseUrl.toString())}">${escapeHtml(catalogEntry.name)}</a></p>`,
         markdown: [headline, '', `**${score}**`, '', `Take the [${catalogEntry.name}](${courseUrl.toString()}) course.`].join('\n')
       };
-      window.marinFormatMenus(container.querySelector('.quiz-share'), results, { status: document.getElementById('share-status') });
+      window.marinActions(container.querySelector('.quiz-share'), { formats: results });
       document.getElementById('return-landing').addEventListener('click', () => {
         onNavigate({ set: setSlug, view: null, resource: null });
       });

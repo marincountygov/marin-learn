@@ -3,20 +3,8 @@ import { NOTE_SECTIONS } from '../core/constants.js';
 import { readingMinutes, sectionText, itemText } from '../core/note.js';
 import { escapeAttr, escapeHtml } from '../core/utils.js';
 import { courseLinkHtml, wireRouteLinks } from './route-links.js';
-import { copyText } from './clipboard.js';
 import { resourceCard, RESOURCE_KINDS } from './landing.js';
 import { themeBadgesHtml } from './course-card.js';
-
-// Lucide icons for the action buttons.
-const ICONS = {
-  share: '<path d="M12 2v13"/><path d="m16 6-4-4-4 4"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>',
-  link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
-  copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
-  printer: '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>'
-};
-const icon = name => `<svg aria-hidden="true" viewBox="0 0 24 24">${ICONS[name]}</svg>`;
-
-const COPY_FAILED = 'Could not copy. Select the text in the box below and copy it.';
 
 // The page heading and the copied title read "<title> notes", for example "Data 101 notes".
 export const noteHeading = note => `${note.name} notes`;
@@ -58,10 +46,9 @@ function codeHtml(samples) {
           <figcaption>
             <span class="note-code-title">${escapeHtml(sample.title)}</span>
             ${sample.language ? `<span class="app-badge">${escapeHtml(sample.language)}</span>` : ''}
-            <button type="button" class="action-button note-code-copy" data-code-index="${index}" aria-label="Copy code: ${escapeAttr(sample.title)}" title="Copy code">${icon('copy')}</button>
-            <span class="note-code-status" role="status" aria-live="polite"></span>
+            <marin-actions context="section" actions="copy" copy="text" for="#note-code-${index}" item="${escapeAttr(sample.title)}" data-code-index="${index}"></marin-actions>
           </figcaption>
-          <pre tabindex="0" role="region" aria-label="${escapeAttr(sample.title)}"><code>${escapeHtml(sample.code)}</code></pre>
+          <pre tabindex="0" role="region" aria-label="${escapeAttr(sample.title)}"><code id="note-code-${index}">${escapeHtml(sample.code)}</code></pre>
         </figure>`).join('')}
     </div>`;
 }
@@ -219,34 +206,6 @@ export function noteCopy(note, sections, only = null) {
   return { html, text, markdown };
 }
 
-// Copy link, Copy (Text, HTML or Markdown) and Print sit above the note, in that order.
-const CARET = '<svg class="menu-toggle__caret" aria-hidden="true" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>';
-function actionButtons() {
-  return `
-    <div class="action-group" role="group" aria-label="Copy link">
-      <button type="button" class="action-button" data-note-action="share" aria-label="Copy link" title="Copy link">${icon('link')}</button>
-    </div>
-    <div class="menu">
-      <button type="button" class="action-button menu-toggle" aria-expanded="false" aria-controls="note-copy-panel" aria-label="Copy note, choose a format" title="Copy note">${icon('copy')}${CARET}</button>
-      <div id="note-copy-panel" class="menu-panel" hidden>
-        <button type="button" data-button-kind="menu-item" data-copy-format="text">Text</button>
-        <button type="button" data-button-kind="menu-item" data-copy-format="html">HTML</button>
-        <button type="button" data-button-kind="menu-item" data-copy-format="markdown">Markdown</button>
-      </div>
-    </div>
-    <div class="action-group" role="group" aria-label="Print">
-      <button type="button" class="action-button" data-note-action="print" aria-label="Print note" title="Print">${icon('printer')}</button>
-    </div>`;
-}
-
-function fallbackHtml() {
-  return `
-    <div id="copy-fallback" class="note-copy-fallback" hidden>
-      <label for="copy-fallback-text">${COPY_FAILED}</label>
-      <textarea id="copy-fallback-text" rows="8" readonly></textarea>
-    </div>`;
-}
-
 // ---- Page ------------------------------------------------------------------------
 
 // The course's themes sit in a box of their own, below Sources.
@@ -280,11 +239,7 @@ export function renderNotePage(container, setSlug, note, graphData, catalogEntry
           <h1>${escapeHtml(noteHeading(note))}</h1>
           ${note.abstract ? `<p class="reader-abstract">${escapeHtml(note.abstract)}</p>` : ''}
           <p class="note-meta"><span>${minutes} min read</span></p>
-          <div class="action-toolbar note-actions">
-            ${actionButtons()}
-          </div>
-          <p class="doc-action-status note-status" id="note-status" role="status" aria-live="polite"></p>
-          ${fallbackHtml()}
+          <marin-actions class="note-actions" context="page" actions="copy share bookmark print" copy="text html markdown" item="${escapeAttr(noteHeading(note))}"></marin-actions>
         </header>
 
         <div class="note-body">${sections.map(section => sectionHtml(section, {})).join('')}${themesHtml(catalogEntry.themes)}</div>
@@ -294,10 +249,17 @@ export function renderNotePage(container, setSlug, note, graphData, catalogEntry
     </div>`;
 
   wireRouteLinks(container, onNavigate);
-  wireActions(container, setSlug, note, sections);
+  // The shell's page buttons: Copy (Text, HTML or Markdown), Share, Bookmark and Print. The shell says what happened.
+  const copy = () => noteCopy(note, sections);
+  window.marinActions(container.querySelector('.note-actions'), { formats: { text: () => copy().text, html: () => copy().html, markdown: () => copy().markdown } });
+  // Each code sample copies as it is written, line breaks and all.
+  const samples = sections.find(section => section['marin:sectionType'] === 'examples')?.['marin:code'] || [];
+  container.querySelectorAll('marin-actions[data-code-index]').forEach(group => {
+    const code = samples[Number(group.dataset.codeIndex)]?.code || '';
+    window.marinActions(group, { formats: { text: code, html: `<pre><code>${escapeHtml(code)}</code></pre>` } });
+  });
   // The shell marks the section being read in the "On this page" list.
   window.marinOnThisPage?.(container.querySelector('.reader-toc'));
-  wireCodeCopy(container, sections);
   // A link from a quiz result can name a section: #note-keyTerms.
   const wanted = window.location.hash.slice(1);
   if (wanted) document.getElementById(wanted)?.scrollIntoView({ block: 'start' });
@@ -316,50 +278,6 @@ export function renderNotePage(container, setSlug, note, graphData, catalogEntry
       if (!target) return;
       target.scrollIntoView({ block: 'start' });
       history.pushState(null, '', `#${target.id}`);
-    });
-  });
-}
-
-function wireActions(container, setSlug, note, sections) {
-  const status = container.querySelector('#note-status');
-  const fallback = container.querySelector('#copy-fallback');
-
-  // Copy offers Text, HTML and Markdown through the shell's menus; the shell copies, and shows the text in a box when it cannot.
-  window.marinFormatMenus(container.querySelector('.note-actions'), () => noteCopy(note, sections), {
-    status,
-    onFail: text => {
-      fallback.hidden = false;
-      const box = fallback.querySelector('textarea');
-      box.value = text;
-      box.focus();
-      box.select();
-    }
-  });
-  container.querySelector('.note-actions').addEventListener('click', event => {
-    if (event.target.closest('[data-copy-format]')) fallback.hidden = true;
-  });
-
-  container.querySelectorAll('[data-note-action]').forEach(button => {
-    button.addEventListener('click', async () => {
-      if (button.dataset.noteAction === 'share') {
-        status.textContent = (await copyText(window.location.href))
-          ? 'Link copied'
-          : 'Could not copy. Copy the link from the address bar.';
-      } else {
-        window.print();
-      }
-    });
-  });
-}
-
-function wireCodeCopy(container, sections) {
-  const examples = sections.find(section => section['marin:sectionType'] === 'examples');
-  const samples = examples?.['marin:code'] || [];
-  container.querySelectorAll('.note-code-copy').forEach(button => {
-    const status = button.parentElement.querySelector('.note-code-status');
-    button.addEventListener('click', async () => {
-      const sample = samples[Number(button.dataset.codeIndex)];
-      status.textContent = (sample && await copyText(sample.code)) ? 'Code copied.' : 'Could not copy. Select the code and copy it.';
     });
   });
 }

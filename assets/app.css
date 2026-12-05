@@ -1097,18 +1097,6 @@ a.app-badge:hover {
   margin-bottom: 1.5rem;
 }
 
-.quiz-share button {
-  width: auto;
-  margin: 0;
-}
-
-.quiz-share-status {
-  min-height: 1.5rem;
-  margin: 0.5rem 0 0;
-  color: var(--learn-muted);
-  text-align: center;
-}
-
 .quiz-score-meta {
   margin-bottom: 0.5rem;
   color: var(--learn-muted);
@@ -1410,15 +1398,6 @@ a.app-badge:hover {
   margin-bottom: 0.25rem;
 }
 
-.note-status {
-  min-height: 1.5rem;
-  margin: 0.25rem 0 0;
-}
-
-.note-copy-fallback textarea {
-  width: 100%;
-}
-
 /* Each section is a box: the card look without the shadow, on the surface color. */
 .note-section {
   margin-top: 1.5rem;
@@ -1548,25 +1527,13 @@ a.app-badge:hover {
   font-weight: 600;
 }
 
-.note-code-copy {
-  margin-left: auto;
-}
-
-.note-code-status:empty {
-  display: none;
+.note-code-block figcaption > marin-actions {
+  margin: 0 0 0 auto;
 }
 
 .note-code-block pre code {
   padding: 0;
   background: none;
-}
-
-.note-code-status {
-  flex-basis: 100%;
-  min-height: 1.25rem;
-  color: var(--learn-muted);
-  font-size: 0.875rem;
-  text-align: right;
 }
 
 .note-code-block pre {
@@ -1593,10 +1560,7 @@ a.app-badge:hover {
 
 @media print {
   .note-actions,
-  .note-status,
-  .note-copy-fallback,
-  .note-code-copy,
-  .note-code-status,
+  .note-code-block marin-actions,
   .reader-next {
     display: none !important;
   }

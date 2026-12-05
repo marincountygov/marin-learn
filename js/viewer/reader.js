@@ -2,7 +2,6 @@
 import { loadLearningSetGraph, hasType } from '../core/graph.js';
 import { parseMarkdownToHtml } from '../core/markdown.js';
 import { courseLinkHtml, wireRouteLinks } from './route-links.js';
-import { copyText } from './clipboard.js';
 import { resourceCard, RESOURCE_KINDS } from './landing.js';
 import { renderNotePage } from './note.js';
 
@@ -163,10 +162,7 @@ export async function renderContinuousReader(container, setSlug, resourceSlug, c
           <header class="reader-header">
             <h1>${escapeHtml(material.name)}</h1>
             ${material.abstract ? `<p class="reader-abstract">${escapeHtml(material.abstract)}</p>` : ''}
-            <div class="doc-actions">
-              <div class="action-group" role="group" aria-label="Page actions"><button type="button" class="action-button" id="share-notes" aria-label="Copy link" title="Copy link"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button></div>
-              <span class="doc-action-status" role="status" aria-live="polite"></span>
-            </div>
+            <marin-actions context="page"></marin-actions>
           </header>
 
           <div class="reader-content-sequence">
@@ -181,14 +177,6 @@ export async function renderContinuousReader(container, setSlug, resourceSlug, c
     wireRouteLinks(container, onNavigate);
     // The shell marks the section being read in the "On this page" list.
   window.marinOnThisPage?.(container.querySelector('.reader-toc'));
-
-    const shareButton = container.querySelector('#share-notes');
-    const shareStatus = container.querySelector('.doc-action-status');
-    shareButton.addEventListener('click', async () => {
-      shareStatus.textContent = (await copyText(window.location.href))
-        ? 'Link copied'
-        : 'Could not copy. Copy the link from the address bar.';
-    });
 
     // Deck and quiz cards use real links; ordinary clicks stay in the app.
     container.querySelectorAll('.resource-action').forEach(link => {
