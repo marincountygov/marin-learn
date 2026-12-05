@@ -68,7 +68,7 @@ export async function renderSlideViewer(container, setSlug, resourceSlug, catalo
     const nextCards = RESOURCE_KINDS.filter((kind) => ['notes', 'materials', 'assessments'].includes(kind.key))
       .flatMap((kind) => (graphData[kind.key] || []).map((item) => resourceCard(item, kind, setSlug)));
 
-    // Build the persistent shell once so fullscreen state survives slide changes.
+    // Build the persistent shell once so the expanded state survives slide changes.
     container.innerHTML = `
       ${courseLinkHtml(catalogEntry.name, setSlug)}
       <div class="slides-viewer-container" role="region" aria-label="Slides">
@@ -80,8 +80,8 @@ export async function renderSlideViewer(container, setSlug, resourceSlug, catalo
           <div class="slides-top-actions">
             <div class="action-group" role="group" aria-label="Slide tools">
               <button type="button" id="toggle-notes" class="action-button" aria-pressed="false" aria-label="Speaker notes" title="Speaker notes">${actionIcon('sticky-note')}</button>
-              <button type="button" id="toggle-fullscreen" class="action-button" aria-label="Fullscreen" title="Fullscreen">${actionIcon('maximize')}</button>
             </div>
+            <marin-actions context="presentation" actions="expand" expand=".slides-viewer-container"></marin-actions>
           </div>
         </header>
 
@@ -90,7 +90,7 @@ export async function renderSlideViewer(container, setSlug, resourceSlug, catalo
         </div>
 
         <footer class="slides-control-bar">
-          <div class="action-group action-group--spaced" role="group" aria-label="Change slide">
+          <div class="action-group" role="group" aria-label="Change slide">
             <button type="button" id="prev-slide" class="action-button" aria-label="Previous slide" title="Previous slide">${actionIcon('arrow-left')}</button>
             <button type="button" id="next-slide" class="action-button" aria-label="Next slide" title="Next slide">${actionIcon('arrow-right')}</button>
           </div>
@@ -176,15 +176,6 @@ export async function renderSlideViewer(container, setSlug, resourceSlug, catalo
     notesBtn.addEventListener('click', () => {
       showNotes = !showNotes;
       updateSlide();
-    });
-
-    container.querySelector('#toggle-fullscreen')?.addEventListener('click', () => {
-      const wrapper = container.querySelector('.slides-viewer-container');
-      if (!document.fullscreenElement) {
-        wrapper?.requestFullscreen?.();
-      } else {
-        document.exitFullscreen?.();
-      }
     });
 
     canvasEl.addEventListener('click', (event) => {
