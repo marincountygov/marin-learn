@@ -44,13 +44,16 @@
       </section>
 
       <template id="catalog-home-template">
-        <marin-actions context="page"></marin-actions>
         <div class="search-layout">
           <div class="search-side" data-filter-column="filters.json" data-filter-name="catalog"></div>
 
           <div class="search-results">
             <h2 id="courses-heading">Catalog</h2>
             <div id="catalog-status" class="catalog-status" data-filter-results>Loading Marin Learn…</div>
+            <div class="action-toolbar">
+              <marin-sort id="catalog-sort"></marin-sort>
+              <marin-actions context="page" for="#catalog-grid"></marin-actions>
+            </div>
             <div id="catalog-grid" class="catalog-grid" aria-labelledby="courses-heading"></div>
           </div>
         </div>
