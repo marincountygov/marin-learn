@@ -101,7 +101,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     // search reads. A course shows when it has any chosen theme; with none chosen every course shows.
     function renderGrid() {
       if (!column?.filterState) return;
-      const filtered = column.filter(catalogItems);
+      const filtered = [...column.filter(catalogItems)];
+      // The catalog's own order, or by course name.
+      const order = sortGroup.value;
+      if (order === 'az' || order === 'za') filtered.sort((a, b) => a.name.localeCompare(b.name) * (order === 'za' ? -1 : 1));
       // Each theme's count is the courses the search leaves, so a choice shows what it would add.
       column.updateCounts(catalogItems);
 
@@ -111,6 +114,10 @@ document.addEventListener('DOMContentLoaded', async () => {
       column.setResults(filtered.length);
       showLoaded();
     }
+
+    const sortGroup = document.getElementById('catalog-sort');
+    window.marinSort(sortGroup, { choices: [{ key: 'catalog', label: 'Catalog order', icon: 'list-ordered' }, 'az', 'za'] });
+    sortGroup.addEventListener('marin-sort', renderGrid);
 
     column.addEventListener('marin-filter-change', renderGrid);
     // The column is drawn once its own files have loaded, which can be after this page is built.
