@@ -105,11 +105,11 @@ def run() -> None:
                 require(page.inner_text("#theme-summary") == "2 selected" and page.url.count("themes=") == 2, f"The summary and address follow: {page.url}")
                 page.uncheck("#theme-options input[value='Data']")
                 page.uncheck("#theme-options input[value='Community engagement']")
-                # Search narrows the counts, and nothing matching offers Reset.
+                # Search narrows the counts, and when nothing matches the only Reset is in the filter column.
                 page.fill("#catalog-search", "zzzz")
                 wait_until(page, "document.getElementById('catalog-status').textContent.startsWith('No results.')")
-                require(page.locator("#catalog-status button", has_text="Reset filters").count() == 1, "Nothing matching offers Reset filters")
-                page.click("#catalog-status button")
+                require(page.locator("#catalog-status button").count() == 0, "No Reset button outside the filter column")
+                page.click(f"{PANEL} [aria-label='Reset filters']")
                 wait_until(page, "document.getElementById('catalog-grid').children.length === %d" % len(everything))
                 require("q=" not in page.url and "themes=" not in page.url, f"Reset clears the address: {page.url}")
 
