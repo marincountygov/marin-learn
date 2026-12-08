@@ -7,6 +7,7 @@ import pathlib
 import sys
 import tempfile
 import unittest
+from urllib.parse import parse_qs
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -54,6 +55,31 @@ class PublishTests(unittest.TestCase):
         finally:
             if tmp_path.exists():
                 tmp_path.unlink()
+
+class SearchIndexTests(unittest.TestCase):
+    """search-index.json, the list MarinOS search reads. check_published.py checks that it is current."""
+
+    def test_every_course_part_and_key_term_is_listed_and_opens(self) -> None:
+        index = json.loads((ROOT / "search-index.json").read_text(encoding="utf-8"))
+        entries = index["entries"]
+        self.assertEqual(index["base"], "https://marincountygov.github.io/marin-learn/")
+        self.assertTrue(all(e["k"] and e["n"] and e["h"] for e in entries))
+        catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))["items"]
+        for item in catalog:
+            mine = [e for e in entries if parse_qs(e["h"].split("#")[0][1:])["set"] == [item["identifier"]]]
+            kinds = [e["k"] for e in mine]
+            counts = item["resourceCounts"]
+            self.assertEqual(kinds.count("Course"), 1)
+            self.assertEqual(kinds.count("Notes"), counts["notes"] + counts["materials"])
+            self.assertEqual(kinds.count("Slides"), counts["presentations"])
+            self.assertEqual(kinds.count("Quiz"), counts["assessments"])
+            graph = json.loads((ROOT / item["graphUrl"]).read_text(encoding="utf-8"))["@graph"]
+            terms = [t["term"] for o in graph if o.get("marin:sectionType") == "keyTerms" for t in o["marin:items"]]
+            self.assertEqual([e["n"] for e in mine if e["k"] == "Key term"], terms)
+            known = {o.get("identifier") for o in graph}
+            for entry in mine:
+                for resource in parse_qs(entry["h"].split("#")[0][1:]).get("resource", []):
+                    self.assertIn(resource, known)
 
 if __name__ == "__main__":
     unittest.main()

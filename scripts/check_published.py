@@ -2,7 +2,7 @@
 """Check that the committed site files match what scripts/publish.py makes from packages/.
 
 The site is served straight from the repository (GitHub Pages, branch main, root), so
-`learning/` and `catalog.json` are committed. If someone changes a package and forgets
+`learning/`, `catalog.json` and `search-index.json` are committed. If someone changes a package and forgets
 to publish, this fails and says what to run. The catalog `revision` hash is ignored
 because the files it covers are compared directly.
 """
@@ -36,6 +36,10 @@ def main() -> int:
 
         if without_revision(out / "catalog.json") != without_revision(ROOT / "catalog.json"):
             problems.append("catalog.json is out of date")
+
+        committed_index = ROOT / "search-index.json"
+        if not committed_index.is_file() or committed_index.read_bytes() != (out / "search-index.json").read_bytes():
+            problems.append("search-index.json is out of date")
 
         def files(base: pathlib.Path) -> dict[str, bytes]:
             return {p.relative_to(base).as_posix(): p.read_bytes()
