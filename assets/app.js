@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       catalogGrid.innerHTML = filtered.map(courseCardHtml).join('');
       wireRouteLinks(catalogGrid, newRoute => navigateToRoute(newRoute));
-      // The column says how many courses are showing, or that none are, with a Reset filters button.
+      // The column says how many courses are showing, or that none are.
       column.setResults(filtered.length);
       showLoaded();
     }
