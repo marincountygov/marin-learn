@@ -133,6 +133,7 @@ Illustrative deployed layout:
 dist/
 ├── index.html
 ├── catalog.json                 # generated discovery index
+├── search-index.json            # generated list MarinOS search reads
 ├── css/
 ├── js/
 ├── vendor/
@@ -223,6 +224,10 @@ This is a **publication policy**, not an amendment to the canonical source schem
 The catalog generator MUST use stable, deterministic ordering; default display order is case-insensitive alphabetical order by `name`, with `identifier` as a tie-breaker. Do not add generated timestamps that change on otherwise identical builds.
 
 The site MUST NOT require authors to manually update `catalog.json`. A publishing command, intended to run locally or in GitHub Actions, is responsible for creating it.
+
+### 7.5 MarinOS search list
+
+The publisher also writes `search-index.json`, the list MarinOS search reads (the `searchIndex` of this app's entry in `marin-os/catalog.json`): every course, its notes, slides and quiz, and the key terms in its notes. It is generated with `catalog.json` and is never edited by hand. The viewer does not read it.
 
 ## 8. Catalog user interface
 

@@ -2,7 +2,7 @@
 """Marin Learn v1 Package Publisher and Catalog Generator.
 Validates conforming Marin Learn v1 ZIP packages, checks publication eligibility,
 validates graph structure, references, Markdown constraints, and assets,
-and generates the static publication tree and catalog.json.
+and generates the static publication tree, catalog.json and search-index.json (the list MarinOS search reads).
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import os
 import pathlib
 import re
 import sys
+from urllib.parse import urlencode
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -238,6 +239,38 @@ def publish_package(zip_path: pathlib.Path, output_dir: pathlib.Path) -> dict:
         "revision": revision
     }
 
+BASE = "https://marincountygov.github.io/marin-learn/"
+# What a course holds: its type, its kind in search, the page that opens it, and the word after the course name.
+SEARCH_RESOURCES = (("Note", "Notes", "read", "notes"), ("LearningMaterial", "Notes", "read", ""),
+                    ("Presentation", "Slides", "slides", ""), ("Assessment", "Quiz", "quiz", ""))
+
+def search_index(items: list, output_dir: pathlib.Path) -> dict:
+    """The list MarinOS search reads: every course, its notes, slides and quiz, and the key terms in its notes.
+    Same shape as Marin Census' list: k kind, n name, w what it is, d description, h address under `base`."""
+    entries = []
+    for item in items:
+        course, name = item["identifier"], item["name"]
+        graph = json.loads((output_dir / item["graphUrl"]).read_text(encoding="utf-8"))["@graph"]
+        by_id = {obj["@id"]: obj for obj in graph}
+
+        def add(kind: str, title: str, text: str | None, anchor: str = "", what: str = "", **route: str) -> None:
+            entry = {"k": kind, "n": title, "w": what, "d": text, "h": f"?{urlencode({'set': course, **route})}{anchor}"}
+            entries.append({key: value for key, value in entry.items() if value})
+
+        add("Course", name, item["abstract"])
+        for type_name, kind, view, word in SEARCH_RESOURCES:
+            for obj in (o for o in graph if has_type(o, type_name)):
+                route = {"view": view, "resource": obj.get("identifier") or obj["@id"]}
+                # "Data 101 — quiz" reads as "Data 101 quiz", as it does in the app.
+                title = " ".join(f"{obj['name']} {word}".replace("\u2014", " ").split())
+                add(kind, title, obj.get("abstract"), **route)
+                for part in obj.get("marin:sectionSequence", {}).get("itemListElement", []):
+                    section = by_id[part["item"]["@id"]]
+                    if section.get("marin:sectionType") == "keyTerms":
+                        for term in section["marin:items"]:
+                            add("Key term", term["term"], term["definition"], "#note-keyTerms", f"Key term in {name}", **route)
+    return {"schemaVersion": "1.0.0", "title": "Marin Learn search list", "base": BASE, "entries": entries}
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Publish Marin Learn v1 packages and generate catalog.json")
     parser.add_argument("packages", nargs="+", type=pathlib.Path, help="Path to conforming learning ZIP package(s) or directory containing packages")
@@ -279,6 +312,8 @@ def main() -> None:
 
     catalog_path = out_dir / "catalog.json"
     catalog_path.write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
+    index = search_index(items, out_dir)
+    (out_dir / "search-index.json").write_text(json.dumps(index, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Successfully published {len(items)} learning set(s) to {out_dir}")
     print(f"Generated catalog: {catalog_path}")
 

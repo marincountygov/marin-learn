@@ -6,6 +6,7 @@ Existing applications do not automatically inherit these changes. Template chang
 
 ## Unreleased
 
+- MarinOS search finds courses, notes, slides, quizzes and key terms. `scripts/publish.py` writes the list, `search-index.json`.
 - Update the vendored Marin App Shell to 2.20.0. Every phone, email, file and outside link now shows an icon and words that say what it does, and outside links open in the same tab. `scripts/check.sh` runs `audit-links.py`.
 - The specs, schema notes and PowerPoint docs no longer mention an editor or authoring tool. Learn has none: content is written as files and published with the scripts. Editor-only rules (toolbars, repair offers, duplication, paste handling) are gone, and the rest now name the Producer, Consumer or validator. Markdown section 31 is now "Unsupported content." Removed the `legacy-deck` test fixture, which nothing used.
 

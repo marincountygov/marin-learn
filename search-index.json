@@ -1,0 +1,362 @@
+{
+ "schemaVersion": "1.0.0",
+ "title": "Marin Learn search list",
+ "base": "https://marincountygov.github.io/marin-learn/",
+ "entries": [
+  {
+   "k": "Course",
+   "n": "API 101",
+   "d": "Learn what an application programming interface is and what County leaders should ask before they build or buy one.",
+   "h": "?set=county-leaders-guide-to-apis"
+  },
+  {
+   "k": "Notes",
+   "n": "API 101 notes",
+   "d": "Learn what an application programming interface is and what County leaders should ask before they build or buy one.",
+   "h": "?set=county-leaders-guide-to-apis&view=read&resource=api-101-notes"
+  },
+  {
+   "k": "Key term",
+   "n": "API",
+   "w": "Key term in API 101",
+   "d": "A connection that lets one program ask another program for data or for an action.",
+   "h": "?set=county-leaders-guide-to-apis&view=read&resource=api-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "API call",
+   "w": "Key term in API 101",
+   "d": "A message that asks a system for data or an action. The system sends back a response.",
+   "h": "?set=county-leaders-guide-to-apis&view=read&resource=api-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Endpoint",
+   "w": "Key term in API 101",
+   "d": "One place where a system can be reached to get a certain kind of data or action.",
+   "h": "?set=county-leaders-guide-to-apis&view=read&resource=api-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "API specification",
+   "w": "Key term in API 101",
+   "d": "A document that explains how a connection between programs works and how to use it.",
+   "h": "?set=county-leaders-guide-to-apis&view=read&resource=api-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "OpenAPI",
+   "w": "Key term in API 101",
+   "d": "An open standard for describing web APIs in a file that both people and tools can read.",
+   "h": "?set=county-leaders-guide-to-apis&view=read&resource=api-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Open API",
+   "w": "Key term in API 101",
+   "d": "A public connection that anyone can use. It may need free sign-up and may limit use.",
+   "h": "?set=county-leaders-guide-to-apis&view=read&resource=api-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Private API",
+   "w": "Key term in API 101",
+   "d": "A connection only the organization’s own staff and contractors can use.",
+   "h": "?set=county-leaders-guide-to-apis&view=read&resource=api-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Partner API",
+   "w": "Key term in API 101",
+   "d": "A connection that only chosen business partners may use.",
+   "h": "?set=county-leaders-guide-to-apis&view=read&resource=api-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Deprecated",
+   "w": "Key term in API 101",
+   "d": "Marked as likely to change or end. Users should plan to move away from it.",
+   "h": "?set=county-leaders-guide-to-apis&view=read&resource=api-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Vendor API",
+   "w": "Key term in API 101",
+   "d": "A connection a software seller offers so that County systems can work with its product.",
+   "h": "?set=county-leaders-guide-to-apis&view=read&resource=api-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Slides",
+   "n": "API 101 slides",
+   "d": "Slides for walking a team through application programming interfaces.",
+   "h": "?set=county-leaders-guide-to-apis&view=slides&resource=api-101-slides"
+  },
+  {
+   "k": "Quiz",
+   "n": "API 101 quiz",
+   "d": "Ten questions to check what you learned about application programming interfaces.",
+   "h": "?set=county-leaders-guide-to-apis&view=quiz&resource=api-101-quiz"
+  },
+  {
+   "k": "Course",
+   "n": "Data 101",
+   "d": "Learn how County leaders can use data to make better decisions.",
+   "h": "?set=county-leaders-guide-to-data"
+  },
+  {
+   "k": "Notes",
+   "n": "Data 101 notes",
+   "d": "Learn how data helps you understand needs and make better decisions.",
+   "h": "?set=county-leaders-guide-to-data&view=read&resource=data-101-notes"
+  },
+  {
+   "k": "Key term",
+   "n": "Data quality",
+   "w": "Key term in Data 101",
+   "d": "How well data fits its use. It can be complete, unique, consistent, timely, valid, and accurate.",
+   "h": "?set=county-leaders-guide-to-data&view=read&resource=data-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Completeness",
+   "w": "Key term in Data 101",
+   "d": "All expected records are there, and the key values are filled in.",
+   "h": "?set=county-leaders-guide-to-data&view=read&resource=data-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Accuracy",
+   "w": "Key term in Data 101",
+   "d": "The data matches what is true in the real world.",
+   "h": "?set=county-leaders-guide-to-data&view=read&resource=data-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Timeliness",
+   "w": "Key term in Data 101",
+   "d": "The data is up to date when you need it.",
+   "h": "?set=county-leaders-guide-to-data&view=read&resource=data-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Data standard",
+   "w": "Key term in Data 101",
+   "d": "An agreed way to name, format, and describe data so it can be shared and combined.",
+   "h": "?set=county-leaders-guide-to-data&view=read&resource=data-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Data governance",
+   "w": "Key term in Data 101",
+   "d": "Clear roles, rules, and accountability for how data is managed and used.",
+   "h": "?set=county-leaders-guide-to-data&view=read&resource=data-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Data owner",
+   "w": "Key term in Data 101",
+   "d": "The person responsible for a set of data and who can use it.",
+   "h": "?set=county-leaders-guide-to-data&view=read&resource=data-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Metadata",
+   "w": "Key term in Data 101",
+   "d": "Details that describe data, such as what it means, where it came from, and known issues.",
+   "h": "?set=county-leaders-guide-to-data&view=read&resource=data-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Data sharing agreement",
+   "w": "Key term in Data 101",
+   "d": "A written deal on what data is shared, why, and how it is protected.",
+   "h": "?set=county-leaders-guide-to-data&view=read&resource=data-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Slides",
+   "n": "Data 101 slides",
+   "d": "Slides for walking a team through Data 101.",
+   "h": "?set=county-leaders-guide-to-data&view=slides&resource=county-data-leadership-slides"
+  },
+  {
+   "k": "Quiz",
+   "n": "Data 101 quiz",
+   "d": "Ten questions to check what you learned about data.",
+   "h": "?set=county-leaders-guide-to-data&view=quiz&resource=data-101-quiz"
+  },
+  {
+   "k": "Course",
+   "n": "Engage Marin 101",
+   "d": "Learn how County teams use Engage Marin to ask residents a question and share what they learned.",
+   "h": "?set=engage-marin-101"
+  },
+  {
+   "k": "Notes",
+   "n": "Engage Marin 101 notes",
+   "d": "Learn how County teams use Engage Marin to ask residents a question and share what they learned.",
+   "h": "?set=engage-marin-101&view=read&resource=engage-marin-101-notes"
+  },
+  {
+   "k": "Key term",
+   "n": "Engage Marin",
+   "w": "Key term in Engage Marin 101",
+   "d": "The County’s online platform where people share ideas, give feedback, and help shape decisions.",
+   "h": "?set=engage-marin-101&view=read&resource=engage-marin-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Campaign",
+   "w": "Key term in Engage Marin 101",
+   "d": "Several related questions brought together under one larger effort.",
+   "h": "?set=engage-marin-101&view=read&resource=engage-marin-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Question",
+   "w": "Key term in Engage Marin 101",
+   "d": "Where people share ideas, comment, and vote. It has its own page, updates, themes, and reports.",
+   "h": "?set=engage-marin-101&view=read&resource=engage-marin-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Community partner",
+   "w": "Key term in Engage Marin 101",
+   "d": "A trusted local group, such as a nonprofit, school, or neighborhood group, that helps invite people.",
+   "h": "?set=engage-marin-101&view=read&resource=engage-marin-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Theme",
+   "w": "Key term in Engage Marin 101",
+   "d": "A group of related ideas that helps you see what people are saying across many responses.",
+   "h": "?set=engage-marin-101&view=read&resource=engage-marin-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Update",
+   "w": "Key term in Engage Marin 101",
+   "d": "A post that shares progress and keeps people informed while a question is open.",
+   "h": "?set=engage-marin-101&view=read&resource=engage-marin-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "About page",
+   "w": "Key term in Engage Marin 101",
+   "d": "A page that gives people background on a question: what, why, who, when, and next steps.",
+   "h": "?set=engage-marin-101&view=read&resource=engage-marin-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "First post",
+   "w": "Key term in Engage Marin 101",
+   "d": "A welcome post that starts the conversation and shows that someone is listening.",
+   "h": "?set=engage-marin-101&view=read&resource=engage-marin-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Closing the loop",
+   "w": "Key term in Engage Marin 101",
+   "d": "Telling people what you heard, what you learned, and what happens next.",
+   "h": "?set=engage-marin-101&view=read&resource=engage-marin-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Slides",
+   "n": "Engage Marin 101 slides",
+   "d": "Slides for walking a team through Engage Marin 101.",
+   "h": "?set=engage-marin-101&view=slides&resource=engage-marin-101-slides"
+  },
+  {
+   "k": "Quiz",
+   "n": "Engage Marin 101 quiz",
+   "d": "Ten questions to check what you learned about Engage Marin.",
+   "h": "?set=engage-marin-101&view=quiz&resource=engage-marin-101-quiz"
+  },
+  {
+   "k": "Course",
+   "n": "Schema 101",
+   "d": "Learn how shared data rules help County systems work together.",
+   "h": "?set=county-leaders-guide-to-schemas"
+  },
+  {
+   "k": "Notes",
+   "n": "Schema 101 notes",
+   "d": "Learn what a schema is and why shared data rules help systems work together.",
+   "h": "?set=county-leaders-guide-to-schemas&view=read&resource=schema-101-notes"
+  },
+  {
+   "k": "Key term",
+   "n": "Schema",
+   "w": "Key term in Schema 101",
+   "d": "A plan that describes the structure of data: what it holds and the rules it follows.",
+   "h": "?set=county-leaders-guide-to-schemas&view=read&resource=schema-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Database schema",
+   "w": "Key term in Schema 101",
+   "d": "The structure of a database: its tables, fields, and how they relate.",
+   "h": "?set=county-leaders-guide-to-schemas&view=read&resource=schema-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Field",
+   "w": "Key term in Schema 101",
+   "d": "One named piece of data, such as a date or a phone number.",
+   "h": "?set=county-leaders-guide-to-schemas&view=read&resource=schema-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Data dictionary",
+   "w": "Key term in Schema 101",
+   "d": "Where a database keeps its schema: a list of its fields and what they mean.",
+   "h": "?set=county-leaders-guide-to-schemas&view=read&resource=schema-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Constraint",
+   "w": "Key term in Schema 101",
+   "d": "A rule the data must follow, such as a required field or a list of allowed values.",
+   "h": "?set=county-leaders-guide-to-schemas&view=read&resource=schema-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Vocabulary",
+   "w": "Key term in Schema 101",
+   "d": "A shared set of names and meanings that many systems agree to use.",
+   "h": "?set=county-leaders-guide-to-schemas&view=read&resource=schema-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Schema.org",
+   "w": "Key term in Schema 101",
+   "d": "A shared vocabulary for data on web pages, built by an open community.",
+   "h": "?set=county-leaders-guide-to-schemas&view=read&resource=schema-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "JSON Schema",
+   "w": "Key term in Schema 101",
+   "d": "A way to describe the shape of JSON data so it can be checked and explained.",
+   "h": "?set=county-leaders-guide-to-schemas&view=read&resource=schema-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Key term",
+   "n": "Validation",
+   "w": "Key term in Schema 101",
+   "d": "Checking that data follows the rules in its schema.",
+   "h": "?set=county-leaders-guide-to-schemas&view=read&resource=schema-101-notes#note-keyTerms"
+  },
+  {
+   "k": "Slides",
+   "n": "Schema 101 slides",
+   "d": "Slides for walking a team through Schema 101.",
+   "h": "?set=county-leaders-guide-to-schemas&view=slides&resource=county-schema-leadership-slides"
+  },
+  {
+   "k": "Quiz",
+   "n": "Schema 101 quiz",
+   "d": "Ten questions to check what you learned about schemas.",
+   "h": "?set=county-leaders-guide-to-schemas&view=quiz&resource=schema-101-quiz"
+  }
+ ]
+}
