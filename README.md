@@ -1,5 +1,7 @@
 # Marin Learn
 
+Learn skills for better County services
+
 ## About this app
 
 - **Purpose:** Learn through structured content, presentations, and quizzes.
