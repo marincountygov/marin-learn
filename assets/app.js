@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!catalogGrid) return;
 
     if (catalogItems.length === 0) {
-      catalogStatus.textContent = 'The catalog is empty or did not load.';
+      catalogStatus.message?.('The catalog is empty or did not load.');
       showLoaded();
       return;
     }
@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       catalogGrid.innerHTML = courseCardsHtml(filtered);
       wireRouteLinks(catalogGrid, newRoute => navigateToRoute(newRoute));
-      // The column says how many courses are showing, or that none are.
+      // The column gives the count, with the choices that narrow it, to the results line above the list.
       column.setResults(filtered.length);
       showLoaded();
     }
