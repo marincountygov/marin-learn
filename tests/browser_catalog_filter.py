@@ -76,7 +76,7 @@ def run() -> None:
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 page.goto(base, wait_until="networkidle")
                 page.wait_for_selector(f"{PANEL} #theme-facet", state="attached")
-                wait_until(page, "document.getElementById('catalog-status').textContent.includes('results')")
+                wait_until(page, "document.getElementById('catalog-status').lineText?.().includes('results')")
 
                 # The column is the shell's: its words come from filters.json, its choices from catalog.json.
                 require(page.inner_text(f"{PANEL}-title") == "Filter" and page.inner_text(f"{PANEL} .search-input-field label") == "Search", "Title and search label")
@@ -93,7 +93,7 @@ def run() -> None:
                 require(sorted(shown) == sorted(f"{name} ({n})" for name, n in counts.items()), f"Themes come from the courses, with counts: {shown}")
                 require(page.locator("#theme-facet select").count() == 0, "Themes are not a drop-down")
                 require(sorted(cards(page)) == sorted(everything), "Every course shows to begin with")
-                require(page.inner_text("#catalog-status").startswith(f"{len(everything)} results"), page.inner_text("#catalog-status"))
+                require(page.evaluate("document.getElementById('catalog-status').lineText()") == f"{len(everything)} results", page.inner_text("#catalog-status"))
 
                 # One theme, then a second: the list widens (a course with either theme), the address and counts follow.
                 page.check("#theme-options input[value='Data']")
@@ -107,7 +107,7 @@ def run() -> None:
                 page.uncheck("#theme-options input[value='Community engagement']")
                 # Search narrows the counts, and when nothing matches the only Reset is in the filter column.
                 page.fill("#catalog-search", "zzzz")
-                wait_until(page, "document.getElementById('catalog-status').textContent.startsWith('No results.')")
+                wait_until(page, "document.getElementById('catalog-status').lineText().startsWith('0 results')")
                 require(page.locator("#catalog-status button").count() == 0, "No Reset button outside the filter column")
                 page.click(f"{PANEL} [aria-label='Reset filters']")
                 wait_until(page, "document.getElementById('catalog-grid').children.length === %d" % len(everything))
