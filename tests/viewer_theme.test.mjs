@@ -38,13 +38,13 @@ test('viewer markup uses the App Shell badge and Pico role-button contracts', as
     read('../js/viewer/landing.js'),
     read('../js/viewer/reader.js'),
     read('../js/viewer/quiz.js'),
-    read('../js/viewer/course-card.js')
+    read('../js/viewer/courses.js')
   ]);
   const combined = sources.join('\n');
   const reader = sources[2];
 
   // Level badges are hidden for now, so only the theme (resource) badge is expected in markup.
-  assert.match(combined, /class="app-badge" href/); // theme badges, in course-card.js
+  assert.match(combined, /class="app-badge" href/); // theme badges, in courses.js
   assert.match(combined, /class="app-badge quiz-weight-badge"/);
   assert.match(combined, /class="app-badge \$\{isCorrect \? 'badge--success' : 'badge--error'\}"/);
   assert.doesNotMatch(combined, /class="badge(?:\s|\")/);

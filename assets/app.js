@@ -6,7 +6,7 @@ import { renderSlideViewer } from '../js/viewer/slides.js';
 import { renderQuizViewer } from '../js/viewer/quiz.js';
 import { wireRouteLinks } from '../js/viewer/route-links.js';
 import { renderThemePage } from '../js/viewer/themes.js';
-import { courseCardHtml } from '../js/viewer/course-card.js';
+import { courseCardsHtml } from '../js/viewer/courses.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
   const startSection = document.getElementById('start');
@@ -108,7 +108,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       // Each theme's count is the courses the search leaves, so a choice shows what it would add.
       column.updateCounts(catalogItems);
 
-      catalogGrid.innerHTML = filtered.map(courseCardHtml).join('');
+      catalogGrid.innerHTML = courseCardsHtml(filtered);
       wireRouteLinks(catalogGrid, newRoute => navigateToRoute(newRoute));
       // The column says how many courses are showing, or that none are.
       column.setResults(filtered.length);

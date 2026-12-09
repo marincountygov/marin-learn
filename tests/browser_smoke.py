@@ -233,7 +233,7 @@ def fixture_page(context, current_page, url: str, *, javascript: bool = True):
           await import(entry);
           document.dispatchEvent(new Event('DOMContentLoaded'));
         }""", inline_module(ROOT / "assets/app.js"))
-        page.wait_for_function("document.querySelectorAll('#catalog-grid .course-card').length > 0")
+        page.wait_for_function("document.querySelectorAll('#catalog-grid .app-card').length > 0")
     return page
 
 

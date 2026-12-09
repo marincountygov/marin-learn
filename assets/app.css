@@ -118,44 +118,26 @@
   color: var(--learn-danger);
 }
 
-.catalog-grid {
+.support-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
   gap: 1.5rem;
   margin-top: 1rem;
 }
 
-/* Course cards use the MarinOS .app-card look; the title is the link and badges follow the description. */
-.course-card {
-  display: flex;
-  min-width: 0;
-  margin: 0;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.course-card .catalog-card-meta {
-  margin-top: auto;
-}
-
-.course-card.app-card--secondary {
-  padding: 0.875rem 1rem;
-}
-
-/* Secondary card: the same card, quieter. Smaller icon, title, and description. */
-.app-card--secondary .app-card__icon {
+/* What help there is: an icon, a name and a line of text. */
+.support-item .app-card__icon {
   width: 1.5rem;
   height: 1.5rem;
   margin-bottom: 0.5rem;
 }
 
-.app-card--secondary h3,
-.app-card--secondary h4 {
+.support-item h3 {
   margin-bottom: 0.25rem;
   font-size: 1.125rem;
 }
 
-.app-card--secondary p {
+.support-item p {
   margin-bottom: 0;
   font-size: 0.875rem;
 }
@@ -301,15 +283,9 @@ a.app-badge:hover {
   line-height: 1.6;
 }
 
-/* Resource cards inherit Pico's article presentation and the catalog's
- * header/body/footer pattern. Avoid another bordered container around them. */
 .landing-objectives h3 {
   margin-bottom: 1rem;
   font-size: 1.25rem;
-}
-
-.landing-resource-grid {
-  margin-top: 0;
 }
 
 .landing-objectives {
@@ -1419,11 +1395,13 @@ a.app-badge:hover {
 
 .note-stories {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 
 .note-story {
   margin: 0;
+  overflow-wrap: anywhere;
   padding: 0.75rem 1rem;
   border-left: 0.25rem solid var(--learn-accent);
   background: var(--learn-surface-subtle);
@@ -1505,6 +1483,10 @@ a.app-badge:hover {
   margin: 0;
 }
 
+.note-check > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
 
 .note-code h3 {
   margin: 1.25rem 0 0.5rem;

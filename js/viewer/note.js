@@ -3,8 +3,8 @@ import { NOTE_SECTIONS } from '../core/constants.js';
 import { readingMinutes, sectionText, itemText } from '../core/note.js';
 import { escapeAttr, escapeHtml } from '../core/utils.js';
 import { courseLinkHtml, wireRouteLinks } from './route-links.js';
-import { resourceCard, RESOURCE_KINDS } from './landing.js';
-import { themeBadgesHtml } from './course-card.js';
+import { resourceCardsHtml, resourceRecord, RESOURCE_KINDS } from './landing.js';
+import { themeBadgesHtml } from './courses.js';
 
 // The page heading and the copied title read "<title> notes", for example "Data 101 notes".
 export const noteHeading = note => `${note.name} notes`;
@@ -222,7 +222,7 @@ export function renderNotePage(container, setSlug, note, graphData, catalogEntry
   const sections = noteSections(graphData, note);
   const minutes = readingMinutes(sections);
   const nextCards = RESOURCE_KINDS.filter(kind => kind.key === 'presentations' || kind.key === 'assessments')
-    .flatMap(kind => graphData[kind.key].map(item => resourceCard(item, kind, setSlug)));
+    .flatMap(kind => graphData[kind.key].map(item => resourceRecord(item, kind, setSlug)));
 
   container.innerHTML = `
     ${courseLinkHtml(catalogEntry.name, setSlug)}
@@ -244,7 +244,7 @@ export function renderNotePage(container, setSlug, note, graphData, catalogEntry
 
         <div class="note-body">${sections.map(section => sectionHtml(section, {})).join('')}${themesHtml(catalogEntry.themes)}</div>
 
-        ${nextCards.length ? `<section class="reader-next" aria-label="Slides and quiz"><div class="catalog-grid landing-resource-grid">${nextCards.join('')}</div></section>` : ''}
+        ${nextCards.length ? `<section class="reader-next" aria-label="Slides and quiz">${resourceCardsHtml(nextCards)}</section>` : ''}
       </div>
     </div>`;
 
@@ -264,13 +264,6 @@ export function renderNotePage(container, setSlug, note, graphData, catalogEntry
   const wanted = window.location.hash.slice(1);
   if (wanted) document.getElementById(wanted)?.scrollIntoView({ block: 'start' });
 
-  container.querySelectorAll('.resource-action').forEach(link => {
-    link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      onNavigate({ set: setSlug, view: link.dataset.view, resource: link.dataset.resource });
-    });
-  });
   container.querySelectorAll('.reader-toc a').forEach(link => {
     link.addEventListener('click', event => {
       event.preventDefault();
