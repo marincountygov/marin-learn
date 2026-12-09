@@ -56,7 +56,7 @@ def serve():
 
 
 def cards(page):
-    return page.locator("#catalog-grid .course-card h3").all_text_contents()
+    return page.locator("#catalog-grid .app-card h3").all_text_contents()
 
 
 def run() -> None:
@@ -121,7 +121,7 @@ def run() -> None:
                 # back with what was typed.
                 page.fill("#catalog-search", "api")
                 wait_until(page, "document.getElementById('catalog-grid').children.length === 1")
-                page.locator("#catalog-grid .course-card a").first.click()
+                page.locator("#catalog-grid .app-card h3 a").first.click()
                 page.wait_for_selector(".landing-page")
                 require(page.locator(NO_FILTER).count() == 0, "A course page has no filter")
                 require("q=" not in page.url, f"A course page's address carries no filter: {page.url}")

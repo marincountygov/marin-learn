@@ -4,9 +4,9 @@ import { loadLearningSetGraph } from '../core/graph.js';
 import { buildPresentationModel } from '../core/presentation.js';
 import { escapeHtml } from '../core/utils.js';
 import { renderSlideCanvasInnerHtml, renderSpeakerNotesHtml } from '../renderers/slides-html.js';
-import { courseIconSvg } from './course-card.js';
+import { courseIconSvg } from './courses.js';
 import { courseLinkHtml, wireRouteLinks } from './route-links.js';
-import { resourceCard, RESOURCE_KINDS } from './landing.js';
+import { resourceCardsHtml, resourceRecord, RESOURCE_KINDS } from './landing.js';
 
 export async function renderSlideViewer(container, setSlug, resourceSlug, catalogItems, onNavigate) {
   container.innerHTML = '<div class="catalog-status" aria-live="polite">Loading Marin Learn…</div>';
@@ -66,7 +66,7 @@ export async function renderSlideViewer(container, setSlug, resourceSlug, catalo
 
     // Notes and quiz cards sit below the slides, as slides and quiz do below the notes.
     const nextCards = RESOURCE_KINDS.filter((kind) => ['notes', 'materials', 'assessments'].includes(kind.key))
-      .flatMap((kind) => (graphData[kind.key] || []).map((item) => resourceCard(item, kind, setSlug)));
+      .flatMap((kind) => (graphData[kind.key] || []).map((item) => resourceRecord(item, kind, setSlug)));
 
     // Build the persistent shell once so the expanded state survives slide changes.
     container.innerHTML = `
@@ -99,7 +99,7 @@ export async function renderSlideViewer(container, setSlug, resourceSlug, catalo
 
         <div id="slides-notes-container"></div>
       </div>
-      ${nextCards.length ? `<section class="reader-next" aria-label="Notes and quiz"><div class="catalog-grid landing-resource-grid">${nextCards.join('')}</div></section>` : ''}`;
+      ${nextCards.length ? `<section class="reader-next" aria-label="Notes and quiz">${resourceCardsHtml(nextCards)}</section>` : ''}`;
 
     const counter = container.querySelector('#slides-counter');
     const canvasEl = container.querySelector('#slide-canvas-el');
@@ -151,13 +151,6 @@ export async function renderSlideViewer(container, setSlug, resourceSlug, catalo
     }
 
     wireRouteLinks(container, onNavigate);
-    container.querySelectorAll('.resource-action').forEach((link) => {
-      link.addEventListener('click', (event) => {
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        onNavigate({ set: setSlug, view: link.dataset.view, resource: link.dataset.resource });
-      });
-    });
 
     prevBtn.addEventListener('click', () => {
       if (currentIndex > 0) {

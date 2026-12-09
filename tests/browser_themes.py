@@ -63,7 +63,7 @@ def run() -> None:
             page.locator("h2", has_text="Buying and vendors").wait_for()
             require(page.url.endswith("?theme=buying-and-vendors"), "Badge did not open its theme page")
             require(page.locator("[aria-label='Breadcrumb'], .viewer-course").count() == 0, "A theme page has no breadcrumb or course link")
-            require(page.locator(".landing-page .course-card h3").all_text_contents() == ["Schema 101"],
+            require(page.locator(".landing-page .app-card h3").all_text_contents() == ["Schema 101"],
                     "Theme page lists the wrong courses")
 
             # The homepage has no row of theme badges (the Themes filter in the column does that job); a theme page
@@ -75,18 +75,18 @@ def run() -> None:
             page.locator("h2", has_text="AI").first.wait_for()
             page.goto(f"{base_url}?theme=data", wait_until="networkidle")
             page.locator("h2", has_text="Data").first.wait_for()
-            require(page.locator(".landing-page .course-card h3").all_text_contents() == ["API 101", "Data 101", "Schema 101"],
+            require(page.locator(".landing-page .app-card h3").all_text_contents() == ["API 101", "Data 101", "Schema 101"],
                     "Data theme should list API 101, Data 101 and Schema 101")
 
             # The catalog lists API 101, Data 101, Engage Marin 101 and Schema 101 only; MarinOS 101 is no longer in Marin Learn.
             page.goto(base_url, wait_until="networkidle")
-            require(page.locator("#catalog-grid .course-card h3").all_text_contents() == ["API 101", "Data 101", "Engage Marin 101", "Schema 101"],
+            require(page.locator("#catalog-grid .app-card h3").all_text_contents() == ["API 101", "Data 101", "Engage Marin 101", "Schema 101"],
                     "The catalog should list API 101, Data 101, Engage Marin 101 and Schema 101 only")
             page.goto(f"{base_url}?theme=community-engagement", wait_until="networkidle")
             page.locator("h2", has_text="Community engagement").first.wait_for()
-            require(page.locator(".landing-page .course-card h3").all_text_contents() == ["Engage Marin 101"], "The Community engagement theme lists Engage Marin 101")
+            require(page.locator(".landing-page .app-card h3").all_text_contents() == ["Engage Marin 101"], "The Community engagement theme lists Engage Marin 101")
             page.goto(f"{base_url}?theme=digital-services", wait_until="networkidle")
-            require(page.locator(".landing-page .course-card h3").all_text_contents() == ["API 101"], "Digital services lists API 101")
+            require(page.locator(".landing-page .app-card h3").all_text_contents() == ["API 101"], "Digital services lists API 101")
             page.goto(f"{base_url}?set=marinos-foundations", wait_until="networkidle")
             page.locator("h3", has_text="Course not found").wait_for()
 

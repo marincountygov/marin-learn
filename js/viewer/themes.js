@@ -1,6 +1,6 @@
 // Marin Learn - Theme page: one theme's description and the courses filed under it.
 import { wireRouteLinks } from './route-links.js';
-import { courseCardHtml, themeSlug } from './course-card.js';
+import { courseCardsHtml, themeSlug } from './courses.js';
 
 function escapeHtml(str) {
   return String(str ?? '').replace(/[&<>"']/g, tag => ({
@@ -28,7 +28,7 @@ export function renderThemePage(container, slug, themes, catalogItems, onNavigat
         <p class="landing-abstract">${escapeHtml(theme.description || '')}</p>
       </header>
       ${courses.length
-        ? `<div class="catalog-grid landing-resource-grid">${courses.map(courseCardHtml).join('')}</div>`
+        ? `<ul class="search-results-list" aria-label="Courses">${courseCardsHtml(courses)}</ul>`
         : '<p class="text-muted">No courses in this theme yet.</p>'}
     </div>`;
   wireRouteLinks(container, onNavigate);

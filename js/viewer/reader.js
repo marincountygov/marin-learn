@@ -2,7 +2,7 @@
 import { loadLearningSetGraph, hasType } from '../core/graph.js';
 import { parseMarkdownToHtml } from '../core/markdown.js';
 import { courseLinkHtml, wireRouteLinks } from './route-links.js';
-import { resourceCard, RESOURCE_KINDS } from './landing.js';
+import { resourceCardsHtml, resourceRecord, RESOURCE_KINDS } from './landing.js';
 import { renderNotePage } from './note.js';
 
 export async function renderContinuousReader(container, setSlug, resourceSlug, catalogItems, onNavigate) {
@@ -129,10 +129,10 @@ export async function renderContinuousReader(container, setSlug, resourceSlug, c
 
     // The course's other resources (deck, quiz) so a reader can keep going.
     const nextCards = RESOURCE_KINDS.filter(kind => kind.key !== 'materials')
-      .flatMap(kind => graphData[kind.key].map(item => resourceCard(item, kind, setSlug)));
+      .flatMap(kind => graphData[kind.key].map(item => resourceRecord(item, kind, setSlug)));
     const nextCardsHtml = nextCards.length ? `
           <section class="reader-next" aria-label="Slides and quiz">
-            <div class="catalog-grid landing-resource-grid">${nextCards.join('')}</div>
+            ${resourceCardsHtml(nextCards)}
           </section>` : '';
 
     // Sources: external works named in the material's or course's citation / isBasedOn lists.
@@ -178,14 +178,6 @@ export async function renderContinuousReader(container, setSlug, resourceSlug, c
     // The shell marks the section being read in the "On this page" list.
   window.marinOnThisPage?.(container.querySelector('.reader-toc'));
 
-    // Deck and quiz cards use real links; ordinary clicks stay in the app.
-    container.querySelectorAll('.resource-action').forEach(link => {
-      link.addEventListener('click', event => {
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        onNavigate({ set: setSlug, view: link.dataset.view, resource: link.dataset.resource });
-      });
-    });
 
     container.querySelectorAll('.reader-toc a').forEach(link => {
       link.addEventListener('click', (e) => {

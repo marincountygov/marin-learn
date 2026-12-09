@@ -1,6 +1,6 @@
-// Marin Learn - Course cards and theme badges shared by the catalog, theme pages, and course pages.
+// Marin Learn - Courses as cards, and theme badges, shared by the catalog, theme pages, and course pages.
 
-// Lucide icons shown above each course title, keyed by course identifier.
+// Lucide icons shown above each course name, keyed by course identifier.
 const COURSE_ICONS = {
   'county-leaders-guide-to-apis': '<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>',
   'county-leaders-guide-to-data': '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
@@ -27,15 +27,15 @@ export function themeBadgesHtml(names) {
   }).join('')}</div>`;
 }
 
-export function courseCardHtml(item) {
-  const href = `?${new URLSearchParams({ set: item.identifier }).toString()}`;
-  const icon = COURSE_ICONS[item.identifier];
-  return `
-    <article class="app-card course-card">
-      ${icon ? `<span class="app-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></span>` : ''}
-      <h3 id="set-title-${escapeHtml(item.identifier)}"><a href="${escapeHtml(href)}" data-route="${escapeHtml(JSON.stringify({ set: item.identifier }))}">${escapeHtml(item.name)}</a></h3>
-      <p>${escapeHtml(item.abstract || '')}</p>
-    </article>`;
+// The shell draws every card (marinCards). Every course in the list has an icon, or none does.
+export function courseCardsHtml(items) {
+  return window.marinCards(items.map(item => ({
+    id: item.identifier,
+    name: item.name,
+    href: `?${new URLSearchParams({ set: item.identifier }).toString()}`,
+    text: item.abstract || '',
+    ...(COURSE_ICONS[item.identifier] ? { icon: { markup: COURSE_ICONS[item.identifier] } } : {})
+  })), { icons: true });
 }
 
 // The course's Lucide icon as an <svg> string, or '' when the course has none.

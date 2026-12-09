@@ -54,16 +54,16 @@ def run() -> None:
 
             # The course shows one Notes card, Slides, and a Quiz.
             page.goto(f"{base}?set=sample-note-course", wait_until="networkidle")
-            require(page.locator(".landing-resource-card h3").all_text_contents() == ["Notes", "Slides", "Quiz"],
+            require(page.locator(".landing-resources .app-card h3").all_text_contents() == ["Notes", "Slides", "Quiz"],
                     "A course with a Note shows Notes, Slides, and Quiz")
-            page.locator(".landing-resource-card h3 a", has_text="Notes").click()
+            page.locator(".landing-resources .app-card h3 a", has_text="Notes").click()
             page.locator("h1", has_text="Plain language 101 notes").wait_for()
 
             # An old link that names the old reading material opens the Note instead.
             page.goto(f"{base}?set=sample-note-course&view=read&resource=old-reading-material", wait_until="networkidle")
             page.locator("h1", has_text="Plain language 101 notes").wait_for()
             page.goto(f"{base}?set=sample-note-course", wait_until="networkidle")
-            page.locator(".landing-resource-card h3 a", has_text="Notes").click()
+            page.locator(".landing-resources .app-card h3 a", has_text="Notes").click()
             page.locator("h1", has_text="Plain language 101 notes").wait_for()
 
             # Header, the course link, reading time, and the twelve sections in order.
@@ -91,7 +91,7 @@ def run() -> None:
             require([o[0] for o in order] == ["copy", "share", "bookmark", "print"], f"The shell's buttons, once, above the note: {order}")
             require(all(o[1] == "" and o[2] and o[3] for o in order), f"The buttons are icon-only with a title: {order}")
             require(page.locator(".note-actions").count() == 1, "No buttons below the note")
-            require(page.locator(".reader-next .app-card p").all_text_contents() == ["Go through the Plain language 101 slides.", "Take the Plain language 101 quiz."],
+            require(page.locator(".reader-next .app-card__text").all_text_contents() == ["Go through the Plain language 101 slides.", "Take the Plain language 101 quiz."],
                     "Slides and Quiz cards need a description from context")
             require(page.locator(".note-section--examples a").first.get_attribute("href") == "https://example.gov/one", "Example link is wrong")
             require(page.locator("#download-pdf").count() == 0, "No PDF button")

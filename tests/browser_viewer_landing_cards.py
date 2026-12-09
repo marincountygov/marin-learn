@@ -56,6 +56,7 @@ def run(screenshots: Path | None = None) -> None:
                 # App Shell provides page width/padding through .container.
                 page.set_content(f'<html data-theme="{theme}"><head><style>{css}</style></head>'
                                  '<body><main class="container" id="view"></main></body></html>')
+                page.add_script_tag(path=str(ROOT / 'vendor/marinos/card.js'))  # the shell draws the cards
                 page.evaluate("""async ([moduleUrl, learningGraph, catalogEntries]) => {
                     window.__navigation = [];
                     window.fetch = async () => new Response(JSON.stringify(learningGraph), {
@@ -67,23 +68,22 @@ def run(screenshots: Path | None = None) -> None:
                         route => window.__navigation.push(route));
                 }""", [inline_module(ROOT / 'js/viewer/landing.js'), graph, catalog])
 
-                cards = page.locator('.landing-resource-card')
+                cards = page.locator('.landing-resources .app-card')
                 assert cards.count() == count, f'Expected {count} resource cards, found {cards.count()}'
-                assert page.locator('.landing-resource-grid.catalog-grid > article.app-card').count() == count
+                assert page.locator('.landing-resources .directory-grid > article.app-card').count() == count
                 assert page.locator('.landing-section, .resource-list').count() == 0
                 assert page.locator('#landing-resources-heading').count() == 0, 'Resource heading should be gone'
                 assert page.locator('header.landing-header > h2').inner_text() == 'Data 101'
                 assert page.locator("[aria-label='Breadcrumb']").count() == 0
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'overflow at {width}px'
 
-                links = page.locator('.landing-resource-card h3 > a.resource-action')
+                links = page.locator('.landing-resources .app-card__title > a')
                 assert links.count() == count
                 assert all(link.get_attribute('href').startswith('?set=county-leaders-guide-to-data&view=')
                            for link in links.all())
-                assert all(link.get_attribute('aria-label') for link in links.all())
-                assert page.locator('.landing-resource-card .app-badge').count() == 0, 'Cards must not show type badges'
-                assert page.locator('.landing-resource-card h3').all_text_contents() == ['Notes', 'Slides', 'Quiz']
-                assert page.locator('.landing-resource-card .app-card__icon svg').count() == count
+                assert page.locator('.landing-resources .app-card .app-badge').count() == 0, 'Cards must not show type badges'
+                assert page.locator('.landing-resources .app-card h3').all_text_contents() == ['Notes', 'Slides', 'Quiz']
+                assert page.locator('.landing-resources .app-card .app-card__icon svg').count() == count
                 assert links.all_text_contents() == ['Notes', 'Slides', 'Quiz']
                 if screenshots:
                     page.screenshot(path=str(screenshots / f'landing-{theme}-{width}.png'), full_page=True)

@@ -1,5 +1,5 @@
 // Marin Learn - In-app links: the course link on the Notes, Slides and Quiz pages, and the wiring of every link with a data-route
-// (the course link, theme badges, card titles). The app name in the header goes to the catalog.
+// (the course link, theme badges) or on a card's name. The app name in the header goes to the catalog.
 
 function escapeHtml(str) {
   return String(str ?? '').replace(/[&<>"']/g, tag => ({
@@ -15,11 +15,12 @@ export function courseLinkHtml(name, setSlug) {
 
 // Ordinary clicks use in-app navigation; modified clicks keep the browser's open-in-new-tab behavior because the links are real links.
 export function wireRouteLinks(container, onNavigate) {
-  container.querySelectorAll('a[data-route]').forEach(link => {
+  container.querySelectorAll('a[data-route], [data-card] .app-card__title a').forEach(link => {
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const route = JSON.parse(link.dataset.route);
+      // A card's link is drawn by the shell, so its route is its address.
+      const route = link.dataset.route ? JSON.parse(link.dataset.route) : Object.fromEntries(new URLSearchParams(link.getAttribute('href').split('?')[1]));
       onNavigate({ set: route.set || null, view: route.view || null, resource: route.resource || null, theme: route.theme || null, hash: route.hash || null });
     });
   });

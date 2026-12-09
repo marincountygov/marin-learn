@@ -1,7 +1,7 @@
 // Marin Learn - LearningSet Landing Page Renderer
 import { loadLearningSetGraph } from '../core/graph.js';
 import { wireRouteLinks } from './route-links.js';
-import { themeBadgesHtml } from './course-card.js';
+import { themeBadgesHtml } from './courses.js';
 
 const ICONS = {
   'sticky-note': '<path d="M16 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8Z"/><path d="M15 3v4a2 2 0 0 0 2 2h4"/>',
@@ -36,7 +36,7 @@ export async function renderLandingPage(container, setSlug, catalogItems, onNavi
     const lset = graphData.learningSet;
     const cards = RESOURCE_KINDS.flatMap(kind =>
       // A course with a Note shows the Note as its Notes card, not the old reading material.
-      (kind.key === 'materials' && graphData.notes.length ? [] : graphData[kind.key]).map(item => resourceCard(item, kind, setSlug))
+      (kind.key === 'materials' && graphData.notes.length ? [] : graphData[kind.key]).map(item => resourceRecord(item, kind, setSlug))
     );
 
     // Keep the learning resources first; objectives remain available below
@@ -60,7 +60,7 @@ export async function renderLandingPage(container, setSlug, catalogItems, onNavi
 
         <section class="landing-resources" aria-label="Notes, slides, and quiz">
           ${cards.length ? `
-            <div class="catalog-grid landing-resource-grid">${cards.join('')}</div>
+            ${resourceCardsHtml(cards)}
           ` : '<p class="text-muted">This course has no notes, slides, or quiz yet.</p>'}
         </section>
 
@@ -72,20 +72,6 @@ export async function renderLandingPage(container, setSlug, catalogItems, onNavi
 
     wireRouteLinks(container, onNavigate);
 
-    // Use real links so open-in-new-tab, copy-link, and keyboard activation
-    // work without JavaScript-specific keyboard event handlers. Ordinary
-    // clicks retain the viewer's existing history/navigation behavior.
-    container.querySelectorAll('.resource-action').forEach(link => {
-      link.addEventListener('click', event => {
-        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        onNavigate({
-          set: setSlug,
-          view: link.dataset.view,
-          resource: link.dataset.resource
-        });
-      });
-    });
   } catch (err) {
     container.innerHTML = `
       <div class="catalog-error-box">
@@ -108,19 +94,21 @@ function cardDescription(item, kind) {
   return `Read the ${name}.`;
 }
 
-export function resourceCard(item, kind, setSlug) {
+// What a resource's card holds: "Notes", a link, and its description.
+export function resourceRecord(item, kind, setSlug) {
   const identifier = String(item.identifier || item['@id'] || '');
-  const params = new URLSearchParams({ set: setSlug, view: kind.view, resource: identifier });
+  return {
+    id: identifier,
+    name: kind.title,
+    href: `?${new URLSearchParams({ set: setSlug, view: kind.view, resource: identifier }).toString()}`,
+    text: cardDescription(item, kind),
+    icon: { lucide: kind.icon, markup: ICONS[kind.icon] }
+  };
+}
 
-  return `
-    <article class="app-card course-card landing-resource-card">
-      <span class="app-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[kind.icon]}</svg></span>
-      <h3><a class="resource-action" href="?${escapeHtml(params.toString())}"
-         data-view="${kind.view}" data-resource="${escapeHtml(identifier)}"
-         aria-label="${escapeHtml(`${kind.title}: ${item.name || kind.title}`)}">${kind.title}</a></h3>
-      <p>${escapeHtml(cardDescription(item, kind))}</p>
-    </article>
-  `;
+// The ways into a course, drawn by the shell as a home page's cards are: an icon, and no buttons.
+export function resourceCardsHtml(records) {
+  return `<div class="directory-grid">${window.marinCards(records, { tag: 'article', icons: true, actions: false })}</div>`;
 }
 
 function escapeHtml(str) {
