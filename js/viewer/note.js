@@ -46,7 +46,7 @@ function codeHtml(samples) {
           <figcaption>
             <span class="note-code-title">${escapeHtml(sample.title)}</span>
             ${sample.language ? `<span class="app-badge">${escapeHtml(sample.language)}</span>` : ''}
-            <marin-actions context="section" actions="copy" copy="text" for="#note-code-${index}" item="${escapeAttr(sample.title)}" data-code-index="${index}"></marin-actions>
+            <marin-actions context="section" actions="copy" copy="text" for="#note-code-${index}" item="${escapeAttr(sample.title)}" data-code-index="${index}"></marin-actions> <!-- code has no HTML or Markdown form; audit-actions: allow -->
           </figcaption>
           <pre tabindex="0" role="region" aria-label="${escapeAttr(sample.title)}"><code id="note-code-${index}">${escapeHtml(sample.code)}</code></pre>
         </figure>`).join('')}
