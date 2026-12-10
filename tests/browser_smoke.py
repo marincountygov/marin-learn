@@ -28,13 +28,13 @@ LIGHTHOUSE = {"apps": {}}
 TECH = {"apps": {}}
 LOCAL_CATALOG = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 MARIN_MANIFEST = (ROOT / "marin.yml").read_text(encoding="utf-8")
-COMMITS = [{
-    "sha": "1234567890abcdef1234567890abcdef12345678",
-    "html_url": "https://github.com/marincountygov/test-fixture/commit/1234567",
-    "commit": {
-        "message": "fix: shell integration smoke test\n\nTest fixture only.",
-        "committer": {"date": "2026-01-01T12:00:00Z"},
-    },
+PULLS = [{
+    "number": 7,
+    "html_url": "https://github.com/marincountygov/test-fixture/pull/7",
+    "title": "fix: shell integration smoke test",
+    "body": "## Updates\n\n- Test fixture only.",
+    "merged_at": "2026-01-01T12:00:00Z",
+    "base": {"ref": "main", "repo": {"default_branch": "main"}},
 }]
 
 
@@ -117,9 +117,9 @@ def configure(context, base_url: str) -> tuple[list[str], list[str]]:
             external.append(route.request.url)
             route.fulfill(status=200, content_type="application/json", body=json.dumps(TECH),
                           headers={"Access-Control-Allow-Origin": "*"})
-        elif url.hostname == "api.github.com" and url.path.endswith("/commits"):
+        elif url.hostname == "api.github.com" and url.path.endswith("/pulls"):
             external.append(route.request.url)
-            route.fulfill(status=200, content_type="application/json", body=json.dumps(COMMITS),
+            route.fulfill(status=200, content_type="application/json", body=json.dumps(PULLS),
                           headers={"Access-Control-Allow-Origin": "*"})
         else:
             problems.append(f"Unexpected external request: {route.request.url}")
@@ -205,7 +205,7 @@ def fixture_page(context, current_page, url: str, *, javascript: bool = True):
     html = html.replace("</head>", f"<style>{css}</style><style>{app_css}</style></head>")
     page.set_content(html)
     if javascript:
-        page.evaluate("""([catalog, localCatalog, security, commits, lighthouse, tech, manifest, hash]) => {
+        page.evaluate("""([catalog, localCatalog, security, pulls, lighthouse, tech, manifest, hash]) => {
           window.location.hash = hash;
           window.__fixtureRequests = [];
           window.fetch = async (input) => {
@@ -218,13 +218,13 @@ def fixture_page(context, current_page, url: str, *, javascript: bool = True):
             else if (url === 'marin.yml') { body = manifest; contentType = 'text/yaml'; }
             else if (url.endsWith('/data/lighthouse.json')) body = lighthouse;
             else if (url.endsWith('/data/tech.json')) body = tech;
-            else if (url.startsWith('https://api.github.com/')) body = commits;
+            else if (url.startsWith('https://api.github.com/')) body = pulls;
             else throw new Error(`Unexpected fixture request: ${url}`);
             return new Response(contentType === 'application/json' ? JSON.stringify(body) : body, {
               status: 200, headers: {'Content-Type': contentType}
             });
           };
-        }""", [CATALOG, LOCAL_CATALOG, SECURITY, COMMITS, LIGHTHOUSE, TECH, MARIN_MANIFEST, urlsplit(url).fragment])
+        }""", [CATALOG, LOCAL_CATALOG, SECURITY, PULLS, LIGHTHOUSE, TECH, MARIN_MANIFEST, urlsplit(url).fragment])
         page.add_script_tag(content=(ROOT / "vendor/marinos/marinos.js").read_text(encoding="utf-8"))
         # Import the real ES modules, then dispatch DOMContentLoaded: set_content
         # already fired it before the modules were installed. This preserves
@@ -316,15 +316,15 @@ def run(screenshots: Path | None, in_memory: bool = False) -> None:
                 "Technology information isn't available for this application yet.").wait_for()
             page.locator(".app-footer__nav a[href='#updates']").click()
             route_is(page, "updates")
-            # The commit title links to GitHub, another site, so the shell adds its icon and "(external site)" (App Shell 2.20.0).
-            commit = page.locator("[data-updates-list]").get_by_role("link", name="Shell integration smoke test (external site)", exact=True)
-            commit.wait_for()
-            require(commit.locator("svg[data-link-icon='end']").count() == 1, "Updates commit link has the external icon")
-            require(commit.get_attribute("target") is None, "Updates commit link opens in the same tab")
+            # The pull request title links to GitHub, another site, so the shell adds its icon and "(external site)" (App Shell 2.20.0).
+            pull = page.locator("[data-updates-list]").get_by_role("link", name="Shell integration smoke test (external site)", exact=True)
+            pull.wait_for()
+            require(pull.locator("svg[data-link-icon='end']").count() == 1, "Updates pull request link has the external icon")
+            require(pull.get_attribute("target") is None, "Updates pull request link opens in the same tab")
             repo = page.locator("marin-app-info").get_attribute("repo")
             full_repo = repo if "/" in repo else f"marincountygov/{repo}"
             feed_requests = page.evaluate("window.__fixtureRequests") if in_memory else external
-            require(any(urlsplit(url).path == f"/repos/{full_repo}/commits" for url in feed_requests),
+            require(any(urlsplit(url).path == f"/repos/{full_repo}/pulls" for url in feed_requests),
                     "Updates used the wrong repository")
             if in_memory:
                 require(any(url.endswith("/data/lighthouse.json") for url in feed_requests),

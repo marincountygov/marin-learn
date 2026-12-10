@@ -9,9 +9,9 @@ import shutil
 import sys
 from urllib.parse import urlsplit
 
-from browser_smoke import ROOT, CATALOG, COMMITS, LIGHTHOUSE, TECH, serve, ready, require
+from browser_smoke import ROOT, CATALOG, PULLS, LIGHTHOUSE, TECH, serve, ready, require
 
-API_URL = "https://api.github.com/repos/marincountygov/APP_REPO/commits?per_page=15"
+API_URL = "https://api.github.com/repos/marincountygov/APP_REPO/pulls?state=closed&sort=updated&direction=desc&per_page=100"
 CATALOG_URL = "https://marincountygov.github.io/marin-os/catalog.json"
 LIGHTHOUSE_URL = "https://marincountygov.github.io/marin-os/data/lighthouse.json"
 TECH_URL = "https://marincountygov.github.io/marin-os/data/tech.json"
@@ -71,8 +71,8 @@ def run(in_memory: bool = False) -> None:
                 elif route.request.url == TECH_URL:
                     route.fulfill(status=200, content_type="application/json", body=json.dumps(TECH),
                                   headers={"Access-Control-Allow-Origin": "*"})
-                elif url.hostname == "api.github.com" and url.path.endswith("/commits"):
-                    route.fulfill(status=200, content_type="application/json", body=json.dumps(COMMITS),
+                elif url.hostname == "api.github.com" and url.path.endswith("/pulls"):
+                    route.fulfill(status=200, content_type="application/json", body=json.dumps(PULLS),
                                   headers={"Access-Control-Allow-Origin": "*"})
                 else:
                     # Denied loads must be blocked by CSP, not merely by this test route.
