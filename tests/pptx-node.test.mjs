@@ -113,7 +113,7 @@ test('PowerPoint review workflow is isolated from Pages publication and retains 
   assert.match(workflow, /node scripts\/generate_pptx\.mjs packages/);
   assert.match(workflow, /python3 scripts\/validate_pptx\.py build\/pptx-review/);
   assert.match(workflow, /python3 scripts\/render_pptx\.py build\/pptx-review/);
-  assert.match(workflow, /actions\/upload-artifact@v7/);
+  assert.match(workflow, /actions\/upload-artifact@[0-9a-f]{40}/);
   assert.match(workflow, /if: \$\{\{ always\(\) && hashFiles\('build\/pptx-review\/\*\*\/\*\.pptx'\) != '' \}\}/);
   assert.match(workflow, /permissions:\s*\n\s*contents: read/);
   assert.doesNotMatch(workflow, /deploy-pages|upload-pages-artifact|pages: write|id-token: write/);
@@ -127,7 +127,7 @@ test('PowerPoint release-candidate workflow is dispatch-only, read-only, and doe
   assert.match(workflow, /python3 scripts\/build_pptx_release_fixture\.py/);
   assert.match(workflow, /node scripts\/generate_pptx\.mjs[\s\S]*?build\/pptx-fixtures\/pptx-release-conformance\.zip/);
   assert.match(workflow, /python3 scripts\/pptx_release_gate\.py init/);
-  assert.match(workflow, /actions\/upload-artifact@v7/);
+  assert.match(workflow, /actions\/upload-artifact@[0-9a-f]{40}/);
   assert.match(workflow, /retention-days: 30/);
   assert.match(workflow, /permissions:\s*\n\s*contents: read/);
   assert.doesNotMatch(workflow, /pull_request:|push:|schedule:/);

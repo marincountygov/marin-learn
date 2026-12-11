@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Catalog filter: the home page has the shell's filter column (search and Themes, from filters.json and catalog.json),
-and no page you open from it has one. Needs Playwright for Python. Set AXE_CORE to axe.min.js for the accessibility scan.
+and no page you open from it has one. Needs Playwright for Python. The axe-core scan uses the copy in a marin-app-shell checkout next to this repo, or AXE_CORE; without either it is skipped and says so.
 Run: python3 tests/browser_catalog_filter.py"""
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
-AXE = os.environ.get("AXE_CORE")
+AXE = os.environ.get("AXE_CORE") or next((str(p) for p in [ROOT.parent / "marin-app-shell/tests/vendor/axe-core/axe.min.js"] if p.is_file()), None)
 PANEL = "#catalog-filter-panel"
 NO_FILTER = "[data-filter-column], .search-sidebar, .filter-toggle, #catalog-search"
 
