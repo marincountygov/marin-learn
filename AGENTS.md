@@ -15,6 +15,16 @@ The template vendors a reviewed Marin App Shell release under `vendor/marinos/`.
 - Keep the CSP/referrer meta block static and before resource-loading elements. After a reviewed change to `security.json`, run `python3 scripts/sync-security-meta.py --write`; never inject policies at runtime or claim header-only protection via meta tags.
 - Keep the starter minimal. Add workflow-specific markup and behavior only when creating an actual app, not while maintaining this template.
 
+## Outside code
+
+Do not add a library, package, font, GitHub Action, container, outside script or copied code on your own. This goes for people and tools, tests included.
+
+1. Try without it: the browser, Node or Python, the App Shell, Marin UI, or something already on `marin-digital-standards/security/approved-dependencies.json`.
+2. If that does not work, stop. Fill in the request form in `marin-digital-standards/security/dependencies.md` and give it to the platform owner.
+3. Add it only after the list has it, at the exact version listed.
+
+`.github/workflows/shared-checks.yml` checks every pull request against the list. Never change that file, or hide a file from the check, to make it pass.
+
 ## Before finishing
 
 Bump `TEMPLATE_VERSION` and add a changelog entry for changes that affect newly created apps. This is separate from the shell dependency version. Run `bash scripts/check.sh` and, when available, `bash scripts/check.sh --browser`; report any checks not performed. Review keyboard navigation, reflow, and light/dark appearance.
