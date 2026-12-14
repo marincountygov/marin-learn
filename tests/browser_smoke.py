@@ -79,16 +79,16 @@ def configure(context, base_url: str) -> tuple[list[str], list[str]]:
     external: list[str] = []
     origin = urlsplit(base_url).netloc
 
-    # Shell 1.10.0 uses a separate MarinOS development server on localhost:8935
-    # for Tech/Lighthouse when the app itself is served on loopback. This smoke
-    # test has no such server, so respond to exactly those two requests with
+    # The shell reads Tech/Lighthouse from marin-data's local server on localhost:8050
+    # when the app itself is served on loopback. This smoke test has no such
+    # server, so respond to exactly those two requests with
     # fixtures. The CSP test separately verifies that the deployed URLs are
     # permitted by the real security policy. Other fetches remain unmodified.
     context.add_init_script(script=f"""(() => {{
       const originalFetch = window.fetch.bind(window);
       const devFeeds = {{
-        'http://localhost:8935/data/lighthouse.json': {json.dumps(LIGHTHOUSE)},
-        'http://localhost:8935/data/tech.json': {json.dumps(TECH)},
+        'http://localhost:8050/data/lighthouse/lighthouse.json': {json.dumps(LIGHTHOUSE)},
+        'http://localhost:8050/data/tech/tech.json': {json.dumps(TECH)},
       }};
       window.fetch = (input, options) => {{
         const url = typeof input === 'string' ? input : input.url;
