@@ -28,14 +28,22 @@ LIGHTHOUSE = {"apps": {}}
 TECH = {"apps": {}}
 LOCAL_CATALOG = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 MARIN_MANIFEST = (ROOT / "marin.yml").read_text(encoding="utf-8")
-PULLS = [{
-    "number": 7,
-    "html_url": "https://github.com/marincountygov/test-fixture/pull/7",
-    "title": "fix: shell integration smoke test",
-    "body": "## Updates\n\n- Test fixture only.",
-    "merged_at": "2026-01-01T12:00:00Z",
-    "base": {"ref": "main", "repo": {"default_branch": "main"}},
-}]
+# The page is served under this name, not 127.0.0.1, so the shell reads the published data address, which the app's
+# content policy allows (on localhost it reads marin-data's local server, which that policy blocks). Chromium sends any
+# *.localhost name to this machine and treats it as secure, like the live https site.
+TEST_HOST = "app.localhost"
+DATA_URL = "https://marincountygov.github.io/marin-data/data/"
+# The daily updates file at the data address (updates/<repo>.json, saved by marin-data). The score and Tech files are
+# empty, so those sections say there is nothing yet.
+PULLS = {'repo': 'marin-test-fixture',
+ 'generatedAt': '2026-01-02T12:00:00Z',
+ 'updates': [{'number': 7,
+              'url': 'https://github.com/marincountygov/test-fixture/pull/7',
+              'title': 'fix: shell integration smoke test',
+              'body': '## Updates\n\n- Test fixture only.',
+              'mergedAt': '2026-01-01T12:00:00Z'}]}
+
+EMPTY_DATA = {"apps": {}}
 
 
 def require(condition: bool, message: str) -> None:
@@ -65,7 +73,7 @@ def serve():
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
-        yield f"http://127.0.0.1:{server.server_port}{PREFIX}"
+        yield f"http://{TEST_HOST}:{server.server_port}{PREFIX}"
     finally:
         server.shutdown()
         server.server_close()
@@ -79,27 +87,6 @@ def configure(context, base_url: str) -> tuple[list[str], list[str]]:
     external: list[str] = []
     origin = urlsplit(base_url).netloc
 
-    # The shell reads Tech/Lighthouse from marin-data's local server on localhost:8050
-    # when the app itself is served on loopback. This smoke test has no such
-    # server, so respond to exactly those two requests with
-    # fixtures. The CSP test separately verifies that the deployed URLs are
-    # permitted by the real security policy. Other fetches remain unmodified.
-    context.add_init_script(script=f"""(() => {{
-      const originalFetch = window.fetch.bind(window);
-      const devFeeds = {{
-        'http://localhost:8050/data/lighthouse/lighthouse.json': {json.dumps(LIGHTHOUSE)},
-        'http://localhost:8050/data/tech/tech.json': {json.dumps(TECH)},
-      }};
-      window.fetch = (input, options) => {{
-        const url = typeof input === 'string' ? input : input.url;
-        if (Object.prototype.hasOwnProperty.call(devFeeds, url)) {{
-          return Promise.resolve(new Response(JSON.stringify(devFeeds[url]), {{
-            status: 200, headers: {{'Content-Type': 'application/json'}}
-          }}));
-        }}
-        return originalFetch(input, options);
-      }};
-    }})();""")
 
     def intercept(route) -> None:
         url = urlsplit(route.request.url)
@@ -109,17 +96,9 @@ def configure(context, base_url: str) -> tuple[list[str], list[str]]:
             external.append(route.request.url)
             route.fulfill(status=200, content_type="application/json", body=json.dumps(CATALOG),
                           headers={"Access-Control-Allow-Origin": "*"})
-        elif url.hostname == "marincountygov.github.io" and url.path == "/marin-os/data/lighthouse.json":
+        elif route.request.url.startswith(DATA_URL):
             external.append(route.request.url)
-            route.fulfill(status=200, content_type="application/json", body=json.dumps(LIGHTHOUSE),
-                          headers={"Access-Control-Allow-Origin": "*"})
-        elif url.hostname == "marincountygov.github.io" and url.path == "/marin-os/data/tech.json":
-            external.append(route.request.url)
-            route.fulfill(status=200, content_type="application/json", body=json.dumps(TECH),
-                          headers={"Access-Control-Allow-Origin": "*"})
-        elif url.hostname == "api.github.com" and url.path.endswith("/pulls"):
-            external.append(route.request.url)
-            route.fulfill(status=200, content_type="application/json", body=json.dumps(PULLS),
+            route.fulfill(status=200, content_type="application/json", body=json.dumps(PULLS if "/updates/" in url.path else EMPTY_DATA),
                           headers={"Access-Control-Allow-Origin": "*"})
         else:
             problems.append(f"Unexpected external request: {route.request.url}")
@@ -218,7 +197,8 @@ def fixture_page(context, current_page, url: str, *, javascript: bool = True):
             else if (url === 'marin.yml') { body = manifest; contentType = 'text/yaml'; }
             else if (url.endsWith('/data/lighthouse.json')) body = lighthouse;
             else if (url.endsWith('/data/tech.json')) body = tech;
-            else if (url.startsWith('https://api.github.com/')) body = pulls;
+            else if (url.includes('/updates/')) body = pulls;
+            else if (url.includes('/lighthouse/') || url.includes('/tech/')) body = {apps: {}};
             else throw new Error(`Unexpected fixture request: ${url}`);
             return new Response(contentType === 'application/json' ? JSON.stringify(body) : body, {
               status: 200, headers: {'Content-Type': contentType}
@@ -322,9 +302,9 @@ def run(screenshots: Path | None, in_memory: bool = False) -> None:
             require(pull.locator("svg[data-link-icon='end']").count() == 1, "Updates pull request link has the external icon")
             require(pull.get_attribute("target") is None, "Updates pull request link opens in the same tab")
             repo = page.locator("marin-app-info").get_attribute("repo")
-            full_repo = repo if "/" in repo else f"marincountygov/{repo}"
+            repo_name = repo.split("/")[-1]
             feed_requests = page.evaluate("window.__fixtureRequests") if in_memory else external
-            require(any(urlsplit(url).path == f"/repos/{full_repo}/pulls" for url in feed_requests),
+            require(any(urlsplit(url).path.endswith(f"/data/updates/{repo_name}.json") for url in feed_requests),
                     "Updates used the wrong repository")
             if in_memory:
                 require(any(url.endswith("/data/lighthouse.json") for url in feed_requests),

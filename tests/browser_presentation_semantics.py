@@ -49,9 +49,6 @@ def configure(context, base_url: str) -> list[str]:
         elif url == "https://marincountygov.github.io/marin-os/catalog.json":
             route.fulfill(status=200, content_type="application/json", body="[]",
                           headers={"Access-Control-Allow-Origin": "*"})
-        elif url.startswith("https://api.github.com/"):
-            route.fulfill(status=200, content_type="application/json", body="[]",
-                          headers={"Access-Control-Allow-Origin": "*"})
         else:
             route.abort()
 
