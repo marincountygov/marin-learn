@@ -25,6 +25,19 @@ def load_themes() -> list:
     data = json.loads((ROOT / "themes.json").read_text(encoding="utf-8"))
     return data["themes"]
 
+# Another MarinOS site's address in a package (`https://<host>/<catalog id>/<rest>`) is written from the catalog copy
+# the shell ships, so a site that moves only needs publishing again. Data IDs (`<site>/id/...`) are names and stay.
+SITES = {site["id"]: site["url"] for site in json.loads((ROOT / "vendor/marinos/sites.json").read_text(encoding="utf-8"))}
+SITE_ADDRESS = re.compile(r"https?://[A-Za-z0-9.-]+/([a-z0-9-]+)/(?!id/)")
+
+
+def with_catalog_addresses(text: str) -> str:
+    def swap(match: re.Match) -> str:
+        site = match.group(1)
+        return SITES[site] if site in SITES and site != "marin-learn" else match.group(0)
+    return SITE_ADDRESS.sub(swap, text)
+
+
 def error(msg: str) -> None:
     print(f"ERROR: {msg}", file=sys.stderr)
     sys.exit(1)
@@ -212,6 +225,8 @@ def publish_package(zip_path: pathlib.Path, output_dir: pathlib.Path) -> dict:
 
     zf.extractall(set_out_dir)
     zf.close()
+    published = set_out_dir / "learning.json"
+    published.write_text(with_catalog_addresses(published.read_text(encoding="utf-8")), encoding="utf-8")
 
     hasher = hashlib.sha256()
     for p in sorted(set_out_dir.glob("**/*")):
