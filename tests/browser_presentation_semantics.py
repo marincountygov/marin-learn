@@ -5,10 +5,12 @@ from __future__ import annotations
 from contextlib import contextmanager
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
 import shutil
 from threading import Thread
 
 ROOT = Path(__file__).resolve().parents[1]
+SITES = {site["id"]: site["url"] for site in json.loads((ROOT / "vendor/marinos/sites.json").read_text(encoding="utf-8"))}  # the catalog copy the shell ships
 
 
 def require(condition: bool, message: str) -> None:
@@ -46,7 +48,7 @@ def configure(context, base_url: str) -> list[str]:
         url = route.request.url
         if url.startswith(base_url):
             route.continue_()
-        elif url == "https://marincountygov.github.io/marin-os/catalog.json":
+        elif url == SITES["marin-os"] + "catalog.json":
             route.fulfill(status=200, content_type="application/json", body="[]",
                           headers={"Access-Control-Allow-Origin": "*"})
         else:

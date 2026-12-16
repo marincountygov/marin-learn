@@ -10,7 +10,8 @@ project:
   status: alpha
 
 platform:
-  shell: 3.13.0
+  shell: 3.15.0
+  catalog-built: learning/
 
 deployment:
   target: github-pages

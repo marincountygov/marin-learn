@@ -9,14 +9,14 @@ import shutil
 import sys
 from urllib.parse import urlsplit
 
-from browser_smoke import ROOT, CATALOG, DATA_URL, EMPTY_DATA, PULLS, LIGHTHOUSE, TECH, serve, ready, require
+from browser_smoke import ROOT, SITES, CATALOG, DATA_URL, EMPTY_DATA, PULLS, LIGHTHOUSE, TECH, serve, ready, require
 
 API_URL = f"{DATA_URL}updates/APP_REPO.json"
-CATALOG_URL = "https://marincountygov.github.io/marin-os/catalog.json"
+CATALOG_URL = SITES["marin-os"] + "catalog.json"
 LIGHTHOUSE_URL = f"{DATA_URL}lighthouse/lighthouse.json"
 TECH_URL = f"{DATA_URL}tech/tech.json"
 BLOCKED_URL = "https://blocked.example/security-probe"
-BLOCKED_CATALOG_URL = "https://marincountygov.github.io/not-the-catalog.json"
+BLOCKED_CATALOG_URL = SITES["marin-os"].rsplit("/", 2)[0] + "/not-the-catalog.json"
 
 
 class PolicySource(HTMLParser):
