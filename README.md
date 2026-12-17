@@ -58,6 +58,10 @@ That version must match `shellVersion` in `vendor/marinos/manifest.json`. The sh
 
 `TEMPLATE_VERSION` records the starter version used to create an app. This scaffold is **2.0.0**, reflecting the move from copied shell markup to components. It is provenance, not an ongoing app dependency. Existing apps do not inherit later template changes; normal shared-interface upgrades come from versioned shell releases.
 
+## Home screen
+
+The app can be added to a phone's, tablet's or computer's home screen, where it opens in its own window. After one visit with a connection, its pages open offline, and a notice says what needs a connection. It comes from the shared App Shell (`pwa:` in `marin.yml`).
+
 ## Security
 
 The app keeps its own `security.json`, `SECURITY.md`, and `.well-known/security.txt`. The shell renders the public security summary; enforcement comes from the static Content Security Policy and referrer-policy meta tags near the beginning of `index.html`, before any resources load. Those tags are generated from `security.json`, not inserted by JavaScript.
