@@ -10,7 +10,7 @@ project:
   status: alpha
 
 platform:
-  shell: 3.16.3
+  shell: 3.17.0
   catalog-built: learning/
 
 pwa:
